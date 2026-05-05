@@ -1,0 +1,1058 @@
+--- UI_UX_Design.txt ---
+================================================================
+UI/UX DESIGN SPECIFICATION
+ZGStudio.official — Premium Modest Fashion & Influencer Brand
+Version: 2.0 | Date: April 2026
+================================================================
+CHANGE LOG v2.0:
+  + Homepage restructured to strictly minimal (6 sections max)
+  + "What I'm Wearing Today" added as single-slot homepage teaser
+  + Full "Styled by Me" page designed (new — Section 5, Page 10)
+  + Instagram section removed from homepage; replaced with brand block
+  + Footer Instagram strip deferred to Phase 2 (placeholder link only)
+  + Content separation rules applied across all page specs
+  + Product page updated with "How the Founder Styles This" module
+  + Component file structure updated to include influencer components
+  + Added OutfitCard, ShopMyLookPanel, FounderStory components
+================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. DESIGN PHILOSOPHY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AESTHETIC DIRECTION: "Soft Editorial Luxury"
+  — Minimal layout with generous negative space
+  — Feminine without being girlish: refined, intentional, considered
+  — Every page should feel like a single spread from a premium fashion magazine
+  — Gen-Z spatial sensibility: oversized type, editorial grid breaks, mixed scale
+  — Emotional clarity over information density
+
+CORE DESIGN PRINCIPLES:
+[D1]  White space is a design element — never fill for filling's sake
+[D2]  ZG Gold (#B8963E) is the brand signature — use sparingly and purposefully
+[D3]  Photography is the hero — UI frames it, never competes with it
+[D4]  One memorable moment per page — a layout break, animation, or typography surprise
+[D5]  Mobile-first — 80% of traffic arrives via Instagram link on phones
+[D6]  Homepage = impression + conversion gateway — not content catalogue
+[D7]  Influencer content lives in one place: "Styled by Me" (never scattered)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. COLOR PALETTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACKGROUNDS:
+  Ivory Cream      #FAF7F2    — Primary page background
+  Warm White       #FFFFFF    — Cards, modals, inputs, overlays
+  Soft Blush       #F5E6E0    — Accent sections, hover fills
+  Nude Sand        #E8D5C4    — Dividers, secondary section backgrounds
+
+BRAND ACCENT:
+  ZG Gold          #B8963E    — Logo, primary CTAs, price tags, active states
+  Deep Gold        #8A6E2A    — Gold hover, dark borders, icon emphasis
+  Gold Shimmer     #D4AF70    — Decorative elements, shimmer overlays
+
+TEXT:
+  Charcoal         #1A1A1A    — Headings, body text
+  Warm Gray        #5C5C5C    — Subheadings, descriptions
+  Muted Stone      #9B9B9B    — Captions, placeholders, metadata
+  Pure White       #FFFFFF    — Text on dark or gold backgrounds
+
+STATUS:
+  Success          #7BA886    — Order confirmed, in stock, positive states
+  Warning          #C9A84C    — Low stock, processing
+  Error            #C97272    — Out of stock, form validation errors
+
+CSS VARIABLE CONVENTION:
+  --bg-primary        : #FAF7F2
+  --bg-card           : #FFFFFF
+  --bg-accent         : #F5E6E0
+  --bg-dark           : #1A1A1A
+  --gold              : #B8963E
+  --gold-dark         : #8A6E2A
+  --gold-light        : #D4AF70
+  --text-primary      : #1A1A1A
+  --text-secondary    : #5C5C5C
+  --text-muted        : #9B9B9B
+  --border            : #E8D5C4
+  --border-gold       : #B8963E
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. TYPOGRAPHY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FONT PAIRING:
+
+DISPLAY / HERO: "Cormorant Garamond" (Google Fonts)
+  Weights: 300 Light, 400 Regular, 600 SemiBold
+  Use: H1, hero taglines, section titles, pull quotes, "Styled by Me" headers
+  Character: Elegant, literary, high-fashion — evokes craftsmanship and calm
+
+BODY / UI: "DM Sans" (Google Fonts)
+  Weights: 300, 400, 500, 600
+  Use: Body text, buttons, labels, nav links, product names, form fields
+  Character: Clean, modern, highly legible on small screens
+
+ACCENT / EDITORIAL: "Playfair Display Italic" (Google Fonts)
+  Weight: 400 Italic only
+  Use: Section taglines, brand slogans, outfit story quotes, founder attribution
+  Character: Warm editorial energy — personal and literary
+
+TYPE SCALE (Desktop):
+  H1 Hero:         72px / Cormorant Garamond 300 / line-height 1.1
+  H2 Section:      48px / Cormorant Garamond 400 / line-height 1.2
+  H3 Subsection:   32px / Cormorant Garamond 600 / line-height 1.3
+  H4 Card Title:   20px / DM Sans 600 / line-height 1.4
+  Body Large:      18px / DM Sans 300 / line-height 1.7
+  Body:            16px / DM Sans 400 / line-height 1.6
+  Caption:         13px / DM Sans 400 / line-height 1.5
+  Label / Tag:     11px / DM Sans 600 Uppercase / letter-spacing 0.12em
+  Quote / Accent:  24px / Playfair Display 400 Italic / line-height 1.5
+
+TYPE SCALE (Mobile — ~20% reduction):
+  H1:              44px
+  H2:              32px
+  H3:              24px
+  Body:            15px
+  Quote/Accent:    20px
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. GLOBAL UI COMPONENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────
+BUTTONS
+─────────────────────────────────────────────────────────────
+Primary CTA:
+  Background:      #B8963E (Gold)
+  Text:            #FFFFFF, DM Sans 500, 14px, uppercase, letter-spacing 0.1em
+  Padding:         14px 32px
+  Border-radius:   2px (sharp — premium, intentional)
+  Hover:           background #8A6E2A, shadow 0 4px 12px rgba(184,150,62,0.3)
+  Transition:      250ms ease
+
+Secondary CTA:
+  Background:      transparent
+  Border:          1.5px solid #B8963E
+  Text:            #B8963E
+  Hover:           background #B8963E, text #FFFFFF
+  Transition:      250ms ease
+
+Ghost / Text Link:
+  No border, no background
+  Text:            #1A1A1A
+  Hover:           gold underline (2px) appears
+  Use for:         "View All", "See More", inline nav links
+
+Destructive (remove / delete):
+  Text only:       #C97272, DM Sans 400, no bg
+  Hover:           underline only
+
+─────────────────────────────────────────────────────────────
+CARDS
+─────────────────────────────────────────────────────────────
+Product Card:
+  Background:      #FFFFFF
+  Border:          none
+  Shadow:          0 2px 16px rgba(0,0,0,0.06)
+  Border-radius:   8px
+  Image:           aspect-ratio 3/4, object-fit cover
+  Hover state:     image scale 1.03 + card translateY(-4px)
+  Second image:    crossfades in on hover (front → back view)
+  Transition:      300ms ease
+
+Outfit Card ("Styled by Me"):
+  Background:      #FFFFFF
+  Border-radius:   12px
+  Shadow:          0 4px 24px rgba(0,0,0,0.08)
+  Image:           aspect-ratio 4/5, object-fit cover, full card width
+  Bottom section:  white panel, outfit name + occasion tag + "Shop This Look" link
+  Hover:           card lifts (translateY -6px), gold bottom border appears (3px)
+
+Review Card:
+  Background:      #FAF7F2
+  Border-left:     3px solid #B8963E
+  Padding:         24px
+  Quote mark:      decorative gold, 48px, Cormorant Garamond, absolute positioned
+
+Feature / Promo Card:
+  Background:      dark (#1A1A1A) or accent (#E8D5C4)
+  Rounded:         0px (full-bleed editorial feel)
+  Text overlay:    bottom-aligned, with semi-transparent gradient backing
+
+─────────────────────────────────────────────────────────────
+FORM INPUTS
+─────────────────────────────────────────────────────────────
+  Height:          48px
+  Border:          1.5px solid #E8D5C4
+  Border-radius:   4px
+  Focus:           border color changes to #B8963E (no glow, no shadow)
+  Font:            DM Sans 400, 15px, #1A1A1A
+  Placeholder:     #9B9B9B
+  Error state:     border #C97272 + error message below in 12px red
+
+─────────────────────────────────────────────────────────────
+BADGES / TAGS
+─────────────────────────────────────────────────────────────
+  NEW:            Gold background, white text, 10px uppercase, 4px radius
+  BEST SELLER:    Blush background (#F5E6E0), charcoal text
+  LOW STOCK:      Amber (#C9A84C), white text, 10px
+  BUNDLE DEAL:    Cream background, gold border, charcoal text
+  FOUNDER PICK:   Dark background (#1A1A1A), gold text, small star prefix
+  CAMPUS LOOK:    Soft blush, DM Sans 500, rounded pill
+
+─────────────────────────────────────────────────────────────
+NAVIGATION HEADER (Global)
+─────────────────────────────────────────────────────────────
+  Height:          72px desktop / 60px mobile
+  Background:      rgba(250,247,242,0.96) + backdrop-blur(12px)
+  Position:        sticky top:0, z-index 100
+  Border-bottom:   1px solid #E8D5C4 (appears only on scroll, via JS class)
+
+  Desktop layout:
+    Left:    ZGStudio logo (SVG mark + wordmark)
+    Center:  Shop | Styled by Me | Build Your Look | About | Contact
+    Right:   🔍 Search | ♡ Wishlist | 🛍 Cart (count badge)
+
+  Mobile layout:
+    Left:    Logo
+    Right:   ♡ | 🛍 | ☰ Hamburger
+    Menu:    Full-screen slide-in overlay (#FAF7F2 background)
+             Links animate in staggered (Framer Motion)
+
+─────────────────────────────────────────────────────────────
+FOOTER (Global)
+─────────────────────────────────────────────────────────────
+  Background:      #1A1A1A
+  Text color:      #FAF7F2
+
+  4-column layout (desktop) / stacked (mobile):
+    Col 1: Brand — ZG logo (white version) + tagline + brief mission line
+    Col 2: Shop — Abayas / Hijabs / Accessories / Bundles / New Arrivals
+    Col 3: Support — Size Guide / Track Order / Exchange Policy / Contact / FAQ
+    Col 4: Connect — WhatsApp number / Email / Instagram link (icon + handle)
+
+  NOTE (v2.0 update):
+    Instagram thumbnail strip REMOVED from footer in Phase 1.
+    Replaced with: static "Follow @ZGStudio.official" text link + icon.
+    Instagram feed widget activated in Phase 2 (once 30+ quality posts published).
+
+  Newsletter row:
+    "Be the first to know." [H3, white]
+    Email input (white bg, no border) + [JOIN] button (gold, sharp radius)
+
+  Bottom bar:
+    Left:  © 2026 ZGStudio.official — All rights reserved
+    Right: Privacy Policy | WhatsApp Support | Made in Pakistan 🇵🇰
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. PAGE STRUCTURE & CONTENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+══════════════════════════════════════════════════════════════
+PAGE 1: HOMEPAGE  /
+CONTENT RULE: Max 6 sections. Minimal. Premium. One influencer teaser only.
+══════════════════════════════════════════════════════════════
+
+SECTION 1 — HERO
+Layout:     Full-viewport (100vh). Split layout: 60/40 (desktop). Stacked (mobile).
+Left 60%:   Full-height editorial photograph — campus girl in AirWear abaya,
+            natural candid pose, soft daylight, real environment (not studio).
+Right 40%:  Text content, vertically centered.
+
+  Eyebrow:    "NEW ARRIVALS — SPRING 2026"  [DM Sans 500, gold, 11px, uppercase, letter-spacing 0.14em]
+  H1:         "Dressed with intention."  [Cormorant Garamond 300, 72px, charcoal]
+  H1 line 2:  "Styled with love."  [Cormorant Garamond 300, 72px, gold]
+  Body:       "Lightweight abayas and no-slip hijabs for university life in Pakistan."
+              [DM Sans 300, 18px, warm gray, max-width 380px]
+  CTA Row:    [SHOP THE COLLECTION]  [Gold primary button]
+              [BUILD YOUR LOOK]  [Secondary outline button]
+
+Animations:
+  Eyebrow:    fade in at 0ms
+  H1 line 1:  fade + slide up at 150ms
+  H1 line 2:  fade + slide up at 300ms
+  Body:       fade + slide up at 450ms
+  CTA row:    fade + slide up at 600ms
+  Photo:      subtle parallax on scroll (translateY 0.1 × scrollY)
+
+────────────────────────────────────────────────────────────
+SECTION 2 — PROBLEM STRIP
+Layout:     Full-width, dark background contrast break.
+Background: #1A1A1A
+Title:      "We solved what bothered you most."  [Cormorant Garamond, 36px, white, centered]
+Sub:        "Real problems. Real solutions."  [Playfair italic, 18px, gold shimmer, centered]
+
+4 problem solution cards (grid desktop / horizontal scroll mobile):
+  Card 1:  Icon (gold circle) | ~~Heavy gowns that drain you~~  → AirWear: under 250g
+  Card 2:  Icon (gold circle) | ~~Hijab that never stays~~       → GripHijab: inner grip band
+  Card 3:  Icon (gold circle) | ~~Pins that hurt~~               → SoftPin: silicone-tipped
+  Card 4:  Icon (gold circle) | ~~Nothing ever matches~~         → Ready-to-wear curated sets
+
+Card UI: Problem text with strikethrough styling. Solution in gold below.
+Interaction: Hover → card scale 1.02 + gold border 1.5px appears.
+
+────────────────────────────────────────────────────────────
+SECTION 3 — FEATURED PRODUCTS
+Layout:     Full-width. Heading left-aligned. "View All →" text link right-aligned.
+Background: #FAF7F2
+
+  Heading:    "This Week's Favourites"  [H2, Cormorant Garamond]
+  Subtext:    "Pieces our girls are adding to cart right now."  [Playfair italic, muted]
+
+Product display: 4 cards (desktop) / horizontal scroll 2-visible (mobile)
+  Each card: Product image | Name | Price | Color swatches | [Add to Cart] | ❤ wishlist
+
+Scroll behavior (mobile): touch-friendly swipe, snap to card, progress dots below
+
+────────────────────────────────────────────────────────────
+SECTION 4 — "WHAT I'M WEARING TODAY" (Single influencer slot)
+CONTENT RULE: One card only. No overflow. No feed. One look per visit.
+Layout:     Full-width, 2-column: text left / outfit photo right (desktop). Stacked (mobile).
+Background: #F5E6E0 (soft blush — differentiates from product sections)
+
+  Left:
+    Tag:     "STYLED BY ME"  [gold badge, DM Sans, 10px uppercase]
+    H2:      "What I'm Wearing Today"  [Cormorant Garamond, 40px]
+    Body:    Short outfit story — 2–3 sentences from founder voice.
+             Example: "This Dusty Rose AirWear abaya has been in my weekly rotation
+             since it arrived. I wore it through three lectures and didn't think
+             about it once. That's how it should feel."
+    Founder: "— Founder, ZGStudio.official"  [Playfair italic, 14px, muted]
+    CTA:     [SEE HOW I STYLED IT]  [Gold primary button → links to Styled by Me page]
+
+  Right:
+    Outfit photograph: tall portrait, clean background, founder wearing the look.
+    Below photo: product tag chips (clickable) — "Dusty Rose Abaya" | "Ivory GripHijab"
+    Each chip links to the respective product page.
+
+Interaction: Clicking a product tag chip opens a mini product panel (right-side slide-in drawer)
+             with image, name, price, color swatches, and [ADD TO CART] without leaving homepage.
+
+────────────────────────────────────────────────────────────
+SECTION 5 — 3D FEATURE TEASER
+Layout:     Full-width cinematic panel, 560px height.
+Background: #E8D5C4 (nude sand) with subtle grain CSS texture overlay.
+Content:    Left side: autorotating 3D hijab or abaya model (slow, passive — no user control here).
+            Right side: text content.
+
+  Left:  3D Canvas (React Three Fiber, autorotate only — no OrbitControls on homepage)
+         Model floats: sine wave animation (−8px to +8px, 4s period)
+         Lighting: soft warm environment preset
+
+  Right:
+    Badge:  "NEW FEATURE"  [gold badge]
+    H2:     "See it before you buy it."  [Cormorant Garamond]
+    Body:   "Rotate, recolor, and build your complete look in our 3D style studio.
+             Pakistan's first — and it works on your phone."
+    CTA:    [TRY THE 3D VIEWER]  [Gold primary button → links to Build Your Look]
+
+────────────────────────────────────────────────────────────
+SECTION 6 — NEWSLETTER SIGNUP
+Layout:     Full-width horizontal band, 280px height.
+Background: #B8963E (solid gold — intentional brand moment)
+Content:    Centered, white text.
+
+  H2:       "Get 10% off your first order."  [Cormorant Garamond, white, 42px]
+  Body:     "Join the ZGStudio community — new arrivals, styling updates, student offers."
+            [DM Sans 300, white, 16px]
+  Input:    Email field (white background, no border, sharp radius) + [JOIN NOW] (black on white)
+  Legal:    "No spam. Unsubscribe anytime."  [10px, semi-transparent white]
+
+NOTE: Section 6 is the last homepage section before footer.
+      NO Instagram feed section. NO testimonial carousel. NO blog section on homepage.
+
+══════════════════════════════════════════════════════════════
+PAGE 2: SHOP  /shop
+CONTENT RULE: Pure e-commerce. No influencer content. Conversion focused.
+══════════════════════════════════════════════════════════════
+
+SECTION 1 — PAGE HEADER
+Layout:     Full-width, 220px.
+Background: Soft gradient — #F5E6E0 → #FAF7F2 (left to right).
+Content:    Centered H1 "Shop ZGStudio" + breadcrumb "Home > Shop"
+            Background: subtle CSS floating fabric shapes (blur, opacity 0.08)
+
+────────────────────────────────────────────────────────────
+SECTION 2 — FILTER BAR (Sticky below main nav)
+Height:     56px
+Background: #FFFFFF, border-bottom 1px #E8D5C4
+
+Left pills (horizontal scroll on mobile):
+  [All] [Abayas] [Hijabs] [Accessories] [Bundles] [New Arrivals] [Best Sellers]
+
+Right controls:
+  Color dots: 8 swatches (filter by product color family)
+  Size pills: [XS] [S] [M] [L] [XL]
+  Sort dropdown: Newest / Price Low–High / Price High–Low / Most Reviewed
+  Result count: "Showing 24 of 48 products"
+
+Interaction: Filter selection → URL query param updates → products re-render with staggered fade-in
+
+────────────────────────────────────────────────────────────
+SECTION 3 — PRODUCT GRID
+Layout:     4-column desktop / 2-column tablet / 2-column mobile
+Per page:   24 products (Load More button, no hard pagination)
+
+Product Card (full spec — see Section 4 global components):
+  Image (3:4) | 2nd image on hover | Badge (NEW / BEST SELLER / LOW STOCK)
+  ❤ Wishlist toggle top-right | Color swatches below image | Name | Price | Rating
+  [ADD TO CART] appears on hover desktop / always visible mobile
+
+"Load More" CTA: centered, secondary outline gold button, loads 12 more with fade-in
+
+────────────────────────────────────────────────────────────
+SECTION 4 — BUNDLE SPOTLIGHT (inline, breaks product grid at row 3)
+Layout:     Full-width horizontal card (dark background)
+Background: #1A1A1A
+Content:    Left: 3 small product thumbnails (abaya + hijab + accessory)
+            Right: "Save 15% on complete looks" text + [BUILD A BUNDLE] gold CTA
+Interaction: Clicks to Build Your Look page
+
+══════════════════════════════════════════════════════════════
+PAGE 3: PRODUCT DETAIL  /product/:slug
+CONTENT RULE: Type A primary. One Type B slot ("How the Founder Styles This").
+══════════════════════════════════════════════════════════════
+
+LAYOUT: 2-column (60/40) desktop / stacked mobile.
+
+LEFT COLUMN — MEDIA:
+  Toggle bar:      [3D VIEW] [PHOTOS]  [gold pill toggle, switches view mode]
+
+  3D View mode:
+    Canvas height: 520px desktop / 320px mobile
+    Controls: OrbitControls — drag to rotate, pinch to zoom
+    Autorotate: 0.3 rad/s → pauses on mouseenter
+    Color swatches: visible below canvas — click to update model material
+    Reset view: [⟳] icon button, restores default angle
+    Environment: "studio" preset from @react-three/drei
+    Fallback: 2D gallery if WebGL unsupported
+
+  Photos mode:
+    Main image: large, aspect 3:4, object-fit cover
+    Thumbnails: 4 small images below, click to swap main image
+
+RIGHT COLUMN — PRODUCT INFO:
+  Breadcrumb:    Home > Abayas > AirWear Abaya  [13px, muted, links]
+  Name:          [H2, Cormorant Garamond, 36px]  e.g. "AirWear Everyday Abaya"
+  Rating row:    ★★★★☆ 4.7  (48 reviews)  [clicking scrolls to review tab]
+  Price:         PKR 2,850  [DM Sans 600, gold, 24px]
+                 On-sale: original price with strikethrough next to discounted
+
+  Color:
+    Label: "Color: Dusty Rose"  [DM Sans 500, 14px — updates on swatch click]
+    Swatches: circular dots 28px, bordered when selected, updating model live
+
+  Size:
+    Label: "Size"  [DM Sans 500, 14px]
+    Options: [XS] [S] [M] [L] [XL]  [pill buttons, gold fill on selected]
+    "Size Guide" → opens modal overlay with measurement chart
+
+  Fabric info strip:
+    "AirWear Blend · 210GSM · Moisture-Wicking · Machine Washable"
+    [DM Sans 300, 13px, icon-prefixed 3 attributes in a horizontal row]
+
+  Quantity: [-] [1] [+]  [DM Sans 500, bordered control]
+
+  CTA section:
+    [ADD TO CART]       [Primary gold, full width]
+    [♡ ADD TO WISHLIST] [Secondary outline, full width]
+
+  Delivery strip (icon + text rows):
+    🚚 Free delivery on orders above PKR 3,000
+    💵 Cash on Delivery available nationwide
+    🔄 Exchange within 7 days
+    📦 Estimated delivery: 3–5 business days
+
+  ─────────────────────────────────────
+  "COMPLETE THE LOOK" MODULE
+  ─────────────────────────────────────
+  Title:    "Style it with these"  [DM Sans 500, 16px]
+  Layout:   Horizontal scroll strip of 3–4 product cards (small, 160px wide)
+  Per card: Image + Name + Price + [+] add button
+  Bundle nudge: "Buy together and save PKR 200"  [gold text, small]
+
+  ─────────────────────────────────────
+  "HOW THE FOUNDER STYLES THIS" MODULE (Type B — one slot only)
+  ─────────────────────────────────────
+  Background: #F5E6E0 (differentiates from product white)
+  Layout:     2-column mini — founder photo (left) + text + product tags (right)
+  Content:
+    Tag:    "FOUNDER'S NOTE"  [gold badge, 10px]
+    Text:   Short 2-sentence founder note on this specific product
+            Example: "I wear this in charcoal almost every day. The weight
+            difference from a regular abaya is genuinely shocking."
+    Link:   "See the full look →"  [gold ghost link → Styled by Me page, filtered]
+
+────────────────────────────────────────────────────────────
+SECTION 2 — PRODUCT DETAIL TABS
+Tabs: [Description] [How to Wear] [Fabric & Care] [Reviews (48)]
+Active tab: gold underline, DM Sans 600
+
+Description:
+  Full product copy — brand voice, key benefits, 3-item feature list with icons
+  Presented as prose + 3 visual feature chips (icon + short label)
+
+How to Wear:
+  3-step visual styling guide
+  Each step: small illustration or lifestyle thumbnail + tip text
+
+Fabric & Care:
+  Material breakdown, washing instructions, storage advice
+  Icon-prefixed rows for scannability
+
+Reviews:
+  Sort options: [Most Recent] [Highest Rated] [With Photos]
+  [Write a Review] CTA — opens modal with star tap + text + photo upload
+  
+  Aggregate summary:
+    Overall rating: 4.7 / 5  (large gold display)
+    Rating bar breakdown: 5★ ████████ 78% / 4★ ████ 14% / 3★ ■ 5% / ...
+
+  Review cards:
+    Name + city | Stars | Date | Verified Purchase badge
+    Review text (truncated at 180 chars with "Read more" expand)
+    Customer uploaded photos: small grid, lightbox on click
+    Helpful votes: "14 found this helpful" + 👍 button
+
+────────────────────────────────────────────────────────────
+SECTION 3 — YOU MAY ALSO LIKE
+Layout: Horizontal scroll product strip (4 cards)
+Source: Same category products, excluding current
+
+══════════════════════════════════════════════════════════════
+PAGE 4: BUILD YOUR LOOK  /build-your-look
+CONTENT RULE: Interactive 3D studio. No influencer content.
+══════════════════════════════════════════════════════════════
+
+LAYOUT: 3-panel (sidebar | 3D canvas | summary) desktop / tabbed single-column mobile
+
+SECTION 1 — PAGE HEADER
+Background: #1A1A1A (dark, premium, differentiates from rest of site)
+Content:
+  H1: "Build Your Look"  [Cormorant Garamond, white, 56px]
+  Sub: "Mix and match abayas, hijabs, and accessories. See your complete look in 3D."
+  Tag: "ZG Style Studio · Pakistan's First"  [gold badge]
+
+────────────────────────────────────────────────────────────
+SECTION 2 — BUILDER (3-panel)
+
+LEFT PANEL — SELECTION (280px wide, scrollable):
+  Tab bar: [Abaya] [Hijab] [Accessories]  [gold active state]
+  Under each tab:
+    Scrollable grid of product thumbnails (80px × 100px cards)
+    Selected item: gold border + checkmark overlay
+    Color swatches per item: 6 max, circular, below thumbnail
+  Clicking thumbnail → loads onto mannequin in center panel
+
+CENTER PANEL — 3D CANVAS (fills remaining width):
+  Mannequin: Modest stylized silhouette — no face, no hair — purely aesthetic
+  Layers: abaya base → hijab → accessories (z-ordering managed automatically)
+  OrbitControls: drag to rotate 360°, pinch/scroll zoom (locked: min 1.2, max 3.5)
+  Lighting toggle: [Day ☀] [Evening 🌙]  [small pill buttons, top-right of canvas]
+  Snapshot: [📷 Save Look] — captures canvas as PNG download
+  Share: [🔗 Share] — encodes look in URL params, copies shareable link
+
+BOTTOM of canvas (on mobile, becomes bottom bar):
+  Reset Look: text link [Start over]
+
+RIGHT PANEL — SUMMARY (260px wide, sticky):
+  Title: "Your Look"  [DM Sans 600, 16px]
+  
+  Selected items list:
+    Each item: thumbnail (40px) | Name | Color | PKR price | [×] remove
+  
+  Divider
+
+  Subtotal:         PKR X,XXX
+  Bundle discount:  −PKR 200  [shown if 3+ items selected, gold text]
+  Total:            PKR X,XXX  [DM Sans 600, gold, 20px]
+
+  CTA:  [ADD ALL TO CART]     [Primary gold, full width]
+        [♡ SAVE THIS LOOK]    [Secondary outline, full width]
+
+────────────────────────────────────────────────────────────
+SECTION 3 — TRENDING LOOKS
+Layout:     3-column grid (desktop) / horizontal scroll (mobile)
+Title:      "Looks we love"  [H2, Cormorant Garamond]
+Source:     Pre-built founder-approved combinations
+
+Each look card:
+  Flat-lay or mannequin photo | Look name | Occasion tag (Campus / Formal / Eid)
+  Total price | Item count | [RECREATE THIS LOOK] → loads items into builder instantly
+
+══════════════════════════════════════════════════════════════
+PAGE 5: STYLED BY ME  /styled-by-me
+CONTENT RULE: ALL influencer content lives here. This is the influencer hub.
+              Keep it structured, visual, and emotionally resonant.
+══════════════════════════════════════════════════════════════
+
+SECTION 1 — PAGE HERO
+Layout:     Full-width, full-height (100vh).
+Background: Full-bleed founder photograph — editorial, warm, candid campus or lifestyle setting.
+Overlay:    Gradient — transparent top → rgba(26,26,26,0.7) bottom.
+Content (bottom-left aligned):
+  Tag:    "STYLED BY ME"  [gold badge, DM Sans, 10px uppercase]
+  H1:     "Real outfits. Real stories. Real modest style."  [Cormorant Garamond, white, 60px]
+  Body:   "Every look you see here is something I actually wore.
+           The products I feature are ones I believe in."
+          [DM Sans 300, white, 17px, max-width 520px]
+  Scroll cue: Animated down-chevron (gold, gentle bounce)
+
+────────────────────────────────────────────────────────────
+SECTION 2 — OCCASION FILTER
+Layout:     Full-width horizontal filter bar. Centered.
+Background: #FAF7F2
+
+  Filter pills: [All] [Campus] [Casual] [Formal] [Eid] [Travel]
+  Active:       Gold fill + white text
+  Click:        Filters outfit grid below with smooth transition
+
+────────────────────────────────────────────────────────────
+SECTION 3 — OUTFIT GRID (Main content)
+Layout:     Masonry-style or 3-column grid (desktop) / 2-column (mobile)
+Background: #FAF7F2
+
+OUTFIT CARD anatomy:
+  Main photo:          Tall portrait of founder wearing the look (4:5 ratio)
+  Hover state:         Subtle overlay + "Shop This Look" text center-appears
+  Bottom info panel:
+    Outfit name:       e.g. "Wednesday Campus Look"  [DM Sans 600, 15px]
+    Occasion tag:      [Campus]  [gold badge pill]
+    Short story line:  1-line teaser — "Three lectures, zero readjusting."
+    "Shop This Look"   [gold ghost link]
+
+Clicking card → opens Outfit Story panel (see Section 4)
+
+────────────────────────────────────────────────────────────
+SECTION 4 — OUTFIT STORY PANEL (Slide-in from right, or dedicated page /styled-by-me/:slug)
+Layout:     2-column (photos left / story + products right) desktop / stacked mobile
+
+  LEFT — Photos:
+    Hero photo of complete look (large, 4:5)
+    3–4 detail shots below: close-up fabric texture, hijab drape, accessory detail
+
+  RIGHT — Story + Shop:
+    Occasion badge: [CAMPUS]  [gold]
+    H2:    "Wednesday Campus Look"  [Cormorant Garamond, 32px]
+    Date:  "April 2026"  [DM Sans 300, muted, 13px]
+
+    Founder Story section:
+      Header: "The Story"  [DM Sans 500, 14px, uppercase, gold, letter-spacing]
+      Body:   2–4 paragraphs in founder voice — what she wore, where, how it felt,
+              styling tip, product note.
+              Written conversationally. Personal. Honest. Specific.
+      Signature: "— [Founder Name]"  [Playfair italic, 14px, muted]
+
+    "Shop This Look" section:
+      Header: "Shop This Look"  [DM Sans 500, 14px, uppercase, gold]
+      Layout: 3 product cards (vertical list)
+        Each: Image (60px) | Name | Color worn | Price | [ADD TO CART] | [♡]
+      CTA:   [ADD ALL 3 TO CART]  [Primary gold, full width]
+
+    Styling Tips section (optional, if relevant):
+      Header: "How I styled it"  [DM Sans 500, 14px, uppercase]
+      Content: 2–3 quick tips in bullet style, DM Sans 300, 15px
+
+────────────────────────────────────────────────────────────
+SECTION 5 — FOUNDER'S PICKS (curated product shelf)
+Layout:     Full-width horizontal scroll
+Background: #F5E6E0 (blush — signals transition)
+Title:      "Things I use every week."  [H2, Cormorant Garamond, centered]
+Sub:        "Not everything makes it here. These did."  [Playfair italic, muted]
+
+Product strip: 5–6 product cards with "FOUNDER PICK" badge
+Each card: Standard product card + gold "Founder Pick" badge overlay
+
+────────────────────────────────────────────────────────────
+SECTION 6 — INSTAGRAM PLACEHOLDER (Phase 1)
+Layout:     Centered column, max-width 600px, 280px height
+Background: #1A1A1A
+
+Content:
+  Text:     "Follow along on Instagram"  [Cormorant Garamond, white, 32px]
+  Handle:   "@ZGStudio.official"  [DM Sans 500, gold, 18px]
+  CTA:      [FOLLOW ON INSTAGRAM]  [Secondary outline, white border, white text]
+  Sub:      "Content coming soon — new outfits posted weekly."  [13px, muted white]
+
+NOTE: Replace this section entirely with live Instagram Basic Display API feed
+      in Phase 2 (once 30+ quality posts are published).
+
+══════════════════════════════════════════════════════════════
+PAGE 6: ABOUT  /about
+CONTENT RULE: Type C only. Brand story and values.
+══════════════════════════════════════════════════════════════
+
+SECTION 1 — BRAND STORY HERO
+Layout:     Full-width editorial split (image right / text left).
+Image:      Founder lifestyle photograph or brand mood collage (warm, natural).
+
+  Eyebrow:  "Our Story"  [gold label, DM Sans, 11px uppercase]
+  H1:       "Modest fashion that actually works."  [Cormorant Garamond, 52px]
+  Body:     2-paragraph brand narrative:
+            Para 1 — The problem noticed on campus. The frustration that started it.
+            Para 2 — The decision to build something better. What ZGStudio means.
+  CTA:      [SHOP THE COLLECTION]  [Gold primary]
+
+────────────────────────────────────────────────────────────
+SECTION 2 — VALUES GRID
+Layout:     2×2 grid (desktop) / stacked (mobile)
+Background: #FAF7F2
+
+  01  COMFORT   — "Because faith shouldn't feel heavy."
+  02  QUALITY   — "Fabrics that outlast trends and wear that lasts the day."
+  03  COMMUNITY — "Built by girls, for girls. You are not just a customer."
+  04  HONESTY   — "Real prices. Real sizing. No fluff."
+
+Each block: Large number (Cormorant Garamond, 64px, #E8D5C4) + Value name (H3, charcoal) + 2-line body.
+
+────────────────────────────────────────────────────────────
+SECTION 3 — BRAND TIMELINE
+Layout:     Vertical alternating left/right (desktop) / stacked (mobile)
+Title:      "How we got here."  [H2, centered]
+
+  2023: Started as Instagram page. First 100 followers.
+  2024: First product launch — 50 abayas sold in 72 hours.
+  2025: GripHijab prototype developed from direct student feedback.
+  2026: Full website launched. 3D Style Studio goes live.
+
+Each entry: Dot on central line + year (gold) + headline + 1-line description.
+
+────────────────────────────────────────────────────────────
+SECTION 4 — PROMISE STRIP
+Layout:     Full-width, 6-column grid (desktop) / 3×2 (mobile)
+Background: #1A1A1A
+
+  🌿 Breathable fabrics
+  💛 Student-friendly prices
+  🇵🇰 Designed for Pakistan
+  📦 COD nationwide
+  🔄 Easy exchanges
+  💬 WhatsApp support
+
+Each column: Icon (gold, 28px) + short label (DM Sans 400, 13px, white, centered)
+
+────────────────────────────────────────────────────────────
+SECTION 5 — FOUNDER PULL QUOTE
+Layout:     Full-width, centered, 400px height.
+Background: #F5E6E0
+
+  Large decorative quote mark (Cormorant Garamond, 120px, #E8D5C4, absolute)
+  Quote:     "I built ZGStudio because I was tired of adjusting my hijab every 10 minutes
+             between lectures. I wanted something better. So I made it."
+             [Playfair italic, 22px, charcoal, max-width 640px, centered]
+  Attribution: "— Founder, ZGStudio.official"  [DM Sans 300, 14px, muted]
+
+══════════════════════════════════════════════════════════════
+PAGE 7: CONTACT  /contact
+══════════════════════════════════════════════════════════════
+
+SECTION 1 — HEADER
+  H1:   "Get in Touch"  [Cormorant Garamond, centered]
+  Sub:  "We're real people. We reply within 24 hours."  [Playfair italic, centered, muted]
+
+SECTION 2 — CONTACT OPTIONS (3-card row)
+  Card 1: WhatsApp — "Fastest response · typically under 2 hours" — [Chat on WhatsApp] (green)
+  Card 2: Email — hello@zgstudio.pk — [Send Email] link
+  Card 3: Instagram DM — @ZGStudio.official — [DM Us] link
+
+SECTION 3 — CONTACT FORM
+Fields: Full Name | Email | Subject [dropdown: Order Issue / Product Query / Collab / Other] | Message
+CTA: [SEND MESSAGE]  [Gold primary]
+Success: Animated checkmark + "Message received! We'll be in touch within 24 hours."
+
+SECTION 4 — FAQ ACCORDION
+Title: "Common Questions"  [H2, centered]
+10 items, collapsed by default, smooth height transition on expand.
+  Q: How does Cash on Delivery work?
+  Q: What are your delivery timelines across Pakistan?
+  Q: How do I find my correct size?
+  Q: Can I exchange a product if it doesn't fit?
+  Q: Do you ship to all cities in Pakistan?
+  Q: How does the GripHijab actually work?
+  Q: Is the 3D viewer available on mobile?
+  Q: How do I track my order?
+  Q: Can I collaborate or do a gifting partnership?
+  Q: How do I become a campus ambassador?
+
+══════════════════════════════════════════════════════════════
+PAGE 8: CART  /cart
+══════════════════════════════════════════════════════════════
+
+LAYOUT: 2-column (items left / summary right) desktop / stacked mobile.
+
+LEFT — CART ITEMS:
+  Per item row: Thumbnail (80×80) | Name + Color + Size | Unit price | [-][n][+] qty | [×] remove
+  Below items:
+    Divider
+    "You May Also Like" — 2 product cards (algorithm: same category, different item)
+
+RIGHT — ORDER SUMMARY (sticky desktop):
+  Label:          "Order Summary"  [DM Sans 600, 16px]
+  Subtotal:       PKR X,XXX
+  Delivery:       Free / PKR 200 (conditional on subtotal)
+  Discount code:  [Input field] + [APPLY] button
+  Separator
+  Total:          PKR X,XXX  [DM Sans 700, gold, 20px]
+  CTA:            [PROCEED TO CHECKOUT]  [Full width, primary gold]
+  Trust strip:    🔒 Secure | 💵 COD | 🔄 7-day exchange  [small icons + text, centered]
+  Footer link:    "Continue Shopping" → /shop  [ghost text link]
+
+EMPTY CART STATE:
+  Illustration:   Minimal line art of empty shopping bag (SVG)
+  Text:           "Your cart is empty."  [Cormorant Garamond, 28px]
+  Sub:            "Discover pieces made for campus life."
+  CTA:            [EXPLORE COLLECTION]  [Gold primary]
+
+══════════════════════════════════════════════════════════════
+PAGE 9: CHECKOUT  /checkout
+══════════════════════════════════════════════════════════════
+
+LAYOUT: 2-column (form left / summary right) desktop / single column mobile.
+
+STEP INDICATOR (top of form):
+  [● 1 Details] → [○ 2 Delivery] → [○ 3 Confirm]
+  Active step: gold filled dot. Completed: gold with checkmark.
+
+STEP 1 — CUSTOMER DETAILS:
+  Full Name | Phone Number (WhatsApp) | Email (optional)
+  Note below phone: "We'll send your WhatsApp confirmation here."
+
+STEP 2 — DELIVERY ADDRESS:
+  Address Line 1 | Address Line 2 (optional)
+  City [dropdown — 30 major Pakistani cities]
+  Province [auto-populated from city]
+  Delivery: [Standard COD — 3–5 days — PKR 200] | [Free delivery — you qualify! ✓]
+
+STEP 3 — CONFIRM & PLACE:
+  Order summary table (read-only): items, quantities, price per item, total
+  Payment badge: "Cash on Delivery" [lock icon + green tag]
+  Note field: "Order notes or special instructions (optional)"
+  [PLACE ORDER]  [Large, full width, primary gold]
+
+POST-ORDER SUCCESS PAGE (/order-success):
+  Animation:      CSS checkmark draw animation (stroke-dashoffset) in gold
+  Headline:       "Order Placed!"  [Cormorant Garamond, 44px]
+  Sub:            "Order #ZG-20260001 — Check WhatsApp for your confirmation."
+  CTAs:           [TRACK YOUR ORDER]  |  [CONTINUE SHOPPING]
+  Social nudge:   "Tag us @ZGStudio.official when your order arrives 🤍"
+
+══════════════════════════════════════════════════════════════
+PAGE 10: USER DASHBOARD  /dashboard
+══════════════════════════════════════════════════════════════
+
+LAYOUT: Sidebar (fixed, 240px) + main content area.
+
+SIDEBAR:
+  Top:   User avatar circle (initials fallback) + Name + "ZG Member" badge
+  Links: [👤 My Profile] [📦 My Orders] [♡ Wishlist] [⭐ My Reviews] [🔔 Notifications] [🚪 Logout]
+  Active state: gold left border + gold text
+
+SUB-PAGE — MY PROFILE:
+  Edit: Name | Email | Phone | Default Address (save separately)
+  Password change: Old password | New | Confirm
+  [SAVE CHANGES]  [Gold primary]
+
+SUB-PAGE — MY ORDERS:
+  Card list (most recent first)
+  Per order:
+    Order # | Date | Thumbnail strip (3 items max) | Status badge | Total price
+    [Track Order] link (external or internal status page) | [Leave Review] CTA
+  Status badges: Placed / Processing / Shipped / Delivered / Exchanged
+
+SUB-PAGE — WISHLIST:
+  Grid of saved product cards (full card style)
+  Per card: [Move to Cart] | [Remove]
+  Shareable: "Share your wishlist" → copies /wishlist/:userId URL
+
+SUB-PAGE — MY REVIEWS:
+  Past reviews: star rating + excerpt + product name
+  Pending review requests (delivered orders with no review yet)
+    — "You ordered this 7 days ago. Share your thoughts →" [CTA]
+  Option to add photo to existing review
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. ANIMATIONS & INTERACTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PAGE TRANSITIONS:
+  Framer Motion AnimatePresence: fade in + 14px upward slide
+  Duration: 350ms, ease-out cubic
+
+SCROLL REVEALS:
+  Intersection Observer (threshold 0.12)
+  Elements: opacity 0→1 + translateY 20px→0
+  Children stagger: 80ms delay increments (Framer Motion)
+
+PRODUCT CARD HOVER:
+  Image: scale 1.03 over 300ms
+  Second image: opacity crossfade 250ms
+  Card lift: translateY -4px
+
+3D VIEWER:
+  Autorotate speed: 0.3 rad/s (homepage passive only)
+  Pauses: on mouseenter / touchstart
+  Zoom bounds: min 1.5, max 4
+  Environment: "studio" preset (drei)
+
+OUTFIT CARD HOVER ("Styled by Me"):
+  translateY -6px + gold bottom border 3px appears (300ms)
+
+CART ICON:
+  Add-to-cart: icon keyframe bounce (scale 1→1.3→1, 400ms)
+  Count badge: scale-in on number change
+
+FILTER PILLS:
+  Click: gold ripple from center
+  Grid re-render: staggered fade-in 60ms per card
+
+PRODUCT TAG CHIPS (Homepage WIWTD):
+  Click: right-side slide-in mini drawer (400ms ease-out)
+  Overlay: semi-transparent dark (#1A1A1A, opacity 0.3) on rest of page
+  Drawer close: click overlay or [×] icon
+
+CHECKOUT STEP TRANSITIONS:
+  Form sections: slide left out / slide in from right on step advance
+  Reverse: slide right out / slide in from left on back
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. MOBILE-SPECIFIC DESIGN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BOTTOM NAVIGATION BAR (mobile only):
+  Height:      64px
+  Background:  #FFFFFF, border-top 1px #E8D5C4
+  Icons + labels: [🏠 Home] [🛍 Shop] [✨ Styled] [♡ Wishlist] [👤 Account]
+  Active state: gold icon + gold label
+
+WHATSAPP FLOATING BUTTON:
+  Position:    Fixed, bottom-right, 24px margin
+  Size:        56px circle, green (#25D366)
+  Icon:        WhatsApp logo
+  On tap:      Opens WhatsApp with pre-filled message:
+               "Hi ZGStudio! I'd like to ask about [order/product]..."
+  Visible:     All pages except Checkout and Cart
+
+PRODUCT IMAGES (mobile):
+  Swipeable gallery with touch snap
+  Pagination dots below image
+  Swipe velocity: smooth momentum on fast swipe
+
+FILTERS (mobile):
+  Bottom sheet drawer — slides up from screen bottom
+  Handle bar at top (drag indicator)
+  Full filter UI inside: category pills + color swatches + size + sort
+  [APPLY FILTERS] gold CTA at bottom of sheet
+
+BUILD YOUR LOOK (mobile):
+  Single column, tabbed: [Choose Abaya] [Choose Hijab] [Choose Accessories] [Preview]
+  Preview tab: full-height 3D canvas with touch orbit controls
+  Summary: sticky bottom bar showing item count + total + [ADD ALL TO CART]
+
+CHECKOUT (mobile):
+  Single column
+  All tap targets: minimum 48px height
+  Keyboard behavior: form fields scroll into view above keyboard (avoid input overlap)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. ACCESSIBILITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  All images:           Descriptive alt text required
+  Color contrast:       WCAG AA minimum (4.5:1 body, 3:1 large text)
+  Keyboard nav:         All interactive elements reachable via Tab
+  Focus indicators:     Visible gold 2px outline on focused elements
+  ARIA labels:          Cart count, wishlist state, 3D canvas purpose, filter state
+  Reduced motion:       prefers-reduced-motion: no parallax, no autorotate, instant transitions
+  Skip link:            Visually hidden, first in DOM — "Skip to main content"
+  Form errors:          Announced to screen reader via aria-live region
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. REACT COMPONENT FILE STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/src
+  /components
+    /layout
+      Navbar.jsx                  — Desktop + mobile, sticky, blur
+      Footer.jsx                  — 4-col dark footer
+      MobileBottomNav.jsx         — 5-tab fixed mobile nav
+      WhatsAppFAB.jsx             — Floating WhatsApp button
+      PageWrapper.jsx             — Framer Motion page transition wrapper
+
+    /ui
+      Button.jsx                  — Primary / Secondary / Ghost variants
+      Badge.jsx                   — NEW / BEST SELLER / FOUNDER PICK etc.
+      ProductCard.jsx             — Full product card with hover, wishlist, swatches
+      OutfitCard.jsx              — "Styled by Me" outfit card with story teaser
+      ShopMyLookPanel.jsx         — Slide-in panel with linked products from outfit
+      ReviewCard.jsx              — Review with photo, rating, verified badge
+      FounderNote.jsx             — Founder module on product pages
+      Input.jsx                   — Controlled input with error state
+      ColorSwatch.jsx             — Color picker dot with selection state
+      SizeSelector.jsx            — Size pill group with active state
+      StarRating.jsx              — Display + interactive variants
+      Accordion.jsx               — Smooth expand/collapse (FAQ)
+      Modal.jsx                   — Overlay modal (size guide, write review)
+      BottomSheet.jsx             — Mobile filter drawer
+      MiniProductDrawer.jsx       — WIWTD homepage product tag slide-in
+      StepIndicator.jsx           — Checkout step progress
+      TrustBadges.jsx             — COD / delivery / exchange row
+
+    /3d
+      ProductViewer3D.jsx         — R3F canvas, OrbitControls, color swap
+      MannequinBuilder3D.jsx      — R3F canvas, layered mannequin, mix & match
+      HijabModel.jsx              — Hijab GLTF loader + material controller
+      AbayaModel.jsx              — Abaya GLTF loader + material controller
+      AccessoryModel.jsx          — Accessory GLTF loader
+      Model3DFallback.jsx         — 2D gallery fallback if WebGL unsupported
+
+  /pages
+    HomePage.jsx
+    ShopPage.jsx
+    ProductDetailPage.jsx
+    BuildYourLookPage.jsx
+    StyledByMePage.jsx            — NEW v2.0
+    OutfitStoryPage.jsx           — NEW v2.0 (/styled-by-me/:slug)
+    AboutPage.jsx
+    ContactPage.jsx
+    CartPage.jsx
+    CheckoutPage.jsx
+    OrderSuccessPage.jsx
+    DashboardPage.jsx
+    NotFoundPage.jsx              — 404, brand-styled
+
+  /store
+    cartStore.js                  — Zustand: items, add, remove, quantity, totals
+    wishlistStore.js              — Zustand: saved products, toggle, share
+    authStore.js                  — Zustand: user, token, login, logout
+    lookBuilderStore.js           — Zustand: selected abaya/hijab/accessory per slot
+
+  /hooks
+    useProducts.js                — React Query: fetch catalog with filters
+    useProduct.js                 — React Query: single product by slug
+    useOutfits.js                 — React Query: fetch "Styled by Me" entries
+    useAuth.js                    — Auth state + JWT refresh
+    useCart.js                    — Cart operations
+    useWishlist.js                — Wishlist toggle + state
+
+  /lib
+    api.js                        — Axios instance with base URL + JWT interceptor
+    cloudinary.js                 — Image URL builder (crop, resize, format)
+    instagram.js                  — DEFERRED: placeholder file, Phase 2 only
+
+  /styles
+    globals.css                   — CSS custom properties, reset, base typography
+    animations.css                — Keyframes, shared transitions
+
+  /assets
+    /models                       — GLTF/GLB files (DRACO compressed)
+      abaya-base.glb
+      hijab-base.glb
+      accessory-pins.glb
+    /fonts                        — Self-hosted subset (WOFF2)
+    logo.svg                      — ZGStudio mark (gold version)
+    logo-white.svg                — White version for dark backgrounds
+
+================================================================
+END OF UI_UX_Design.txt — Version 2.0
+================================================================

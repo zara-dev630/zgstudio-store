@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-zg-bg: #FAF7F2;
+  --color-zg-card: #FFFFFF;
+  --color-zg-accent: #F5E6E0;
+  --color-zg-nude: #E8D5C4;
+  --color-zg-dark: #1A1A1A;
+  --color-zg-gold: #B8963E;
+  --color-zg-gold-dark: #8A6E2A;
+  --color-zg-gold-light: #D4AF70;
+  
+  --color-zg-text-main: #1A1A1A;
+  --color-zg-text-secondary: #5C5C5C;
+  --color-zg-text-muted: #9B9B9B;
+  --color-zg-text-white: #FFFFFF;
+
+  --color-zg-border: #E8D5C4;
+
+  --font-hero: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-accent: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zg-bg text-zg-text-main font-body antialiased;
+    overflow-x: hidden;
+    width: 100vw;
+  }
+  h1, h2, h3 {
+    @apply font-hero;
+  }
+}
+
+/* Responsive Card Image Containers */
+.product-card-img-container, 
+.trending-card-img-container {
+  width: 100%;
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+}
+
+.outfit-card-img-container {
+  width: 100%;
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card-img-container img,
+.outfit-card-img-container img,
+.trending-card-img-container img,
+.card-img-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Transitions */
+.product-card, .outfit-card, .trending-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover, .outfit-card:hover, .trending-card:hover {
+  transform: translateY(-4px);
+}
+
+.btn-transition {
+  transition: all 0.2s ease;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 768px) {
+  .product-card-img-container {
+    aspect-ratio: 1/1.2; /* Slightly taller on mobile */
+  }
+}

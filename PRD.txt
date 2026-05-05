@@ -1,0 +1,517 @@
+--- PRD.txt ---
+================================================================
+PRODUCT REQUIREMENTS DOCUMENT
+ZGStudio.official — Premium Modest Fashion & Influencer Brand
+Version: 2.0 | Date: April 2026
+================================================================
+CHANGE LOG v2.0:
+  + Added dual-identity brand model (E-commerce + Influencer Brand)
+  + Clarified Instagram strategy: website-first, Instagram follows later
+  + Added "Styled by Me" influencer hub as dedicated page
+  + Restructured Homepage to minimal, premium layout only
+  + Added full Influencer Feature set (IF01–IF07)
+  + Added Content Separation Rules section
+  + Refined voice, vision, and brand persona language
+  + Added Journey B and C (influencer-first and cold visitor flows)
+================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. BRAND VISION & MISSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+VISION:
+To become Pakistan's most trusted and emotionally resonant modest fashion brand — where the founder's personal style becomes every university girl's daily inspiration.
+
+MISSION:
+ZGStudio.official eliminates the friction of modest dressing. Through lightweight abayas, no-slip hijabs, and curated accessories — paired with authentic founder-led styling content — we make modest fashion feel natural, beautiful, and entirely yours.
+
+BRAND PROMISE:
+"Dressed with intention. Styled with love."
+
+─────────────────────────────────────────────────────────────
+BRAND IDENTITY MODEL: DUAL-LAYER
+─────────────────────────────────────────────────────────────
+
+LAYER 1 — E-COMMERCE BRAND:
+  Core function: Sells products. Drives revenue.
+  Built on: Trust, quality, and frictionless checkout.
+  Expressed in: Shop pages, Product pages, Cart, Checkout.
+
+LAYER 2 — INFLUENCER PERSONAL BRAND:
+  Core function: The founder is the face. Authentic styling. Real campus life.
+  Built on: Emotional connection, relatability, trust through transparency.
+  Expressed in: "Styled by Me" page, "What I'm Wearing Today" teaser, Founder's Picks.
+
+SEPARATION RULE:
+  Both layers reinforce each other but are kept structurally separate.
+  Homepage = brand identity + minimal products.
+  "Styled by Me" = all influencer content, contained in one dedicated space.
+  Shop pages = pure e-commerce, no influencer dilution.
+
+─────────────────────────────────────────────────────────────
+BRAND PERSONALITY:
+─────────────────────────────────────────────────────────────
+  - Warm and real — like a stylish older sister who genuinely gets it
+  - Premium feel without the gatekeeping or intimidation
+  - Faith-confident but never preachy or performative
+  - Gen-Z visual sensibility: clean, editorial, emotionally resonant
+  - Founder-authentic: content feels personal, not corporate
+
+BRAND VOICE:
+  Headlines:  Poetic, short, emotionally direct
+              Example: "Light enough to forget. Beautiful enough to remember."
+  Body copy:  Conversational, honest, warm
+              Example: "This hijab was tested through three back-to-back lectures. It didn't move."
+  CTAs:       Action-clear, never pushy
+              Example: "Find Your Look" / "See How I Style It" / "Shop This"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. INSTAGRAM & SOCIAL STRATEGY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CRITICAL RULE — WEBSITE-FIRST BRAND IDENTITY:
+  The ZGStudio brand is defined entirely by the website.
+  Instagram is a traffic and community channel — it adapts to the
+  website's aesthetic, not the other way around.
+
+INSTAGRAM ACCOUNT STATUS:
+  Handle:  @ZGStudio.official
+  Status:  Newly launched. Limited content. Not yet established.
+  Decision: DO NOT rely on Instagram content for any website design decision.
+            DO NOT integrate a live Instagram feed until a library of 30+
+            high-quality posts exists (minimum content threshold).
+
+PHASE 1 — Instagram Placeholder Approach (website launch):
+  - Footer: Instagram icon link only (no feed thumbnail strip)
+  - Homepage: No Instagram section; replaced with brand value block
+  - "Styled by Me" page: Uses static founder-shot photos (manual upload)
+  - No Basic Display API integration in Phase 1
+
+PHASE 2 — Instagram Integration (once content library is ready):
+  - Live feed strip in footer (latest 6 posts, 3×2 grid)
+  - "As seen on Instagram" toggle on Styled by Me page
+  - Reels embedded on relevant product pages
+
+INSTAGRAM CONTENT PILLARS (future alignment to website aesthetic):
+  [P1] OOTD Campus Looks — founder wearing ZGStudio on campus, candid
+  [P2] Product Showcases — clean flat-lays, fabric details, color swatches
+  [P3] Styling Tips — short reels: "3 ways to style this hijab"
+  [P4] Behind the Brand — honest story content (packing orders, new fabric arrivals)
+  [P5] Customer Reposts — UGC from verified buyers in ZGStudio pieces
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. TARGET AUDIENCE PERSONA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PRIMARY PERSONA — "Zara"
+  Age:              18–24
+  Location:         Urban Pakistan (Lahore, Faisalabad, Islamabad, Karachi)
+  Status:           University student (undergrad)
+  Budget:           PKR 5,000–15,000/month discretionary
+  Social Behavior:  Heavy Instagram + TikTok; discovers products through creators she trusts
+  Shopping Habits:  Screenshots outfits, compares on WhatsApp, insists on COD, avoids DM ordering
+  Style Identity:   Modest but modern — wants intentional, not institutional
+  Trust Drivers:    Founder content, real customer photos, visible COD option, WhatsApp access
+  Pain Tolerance:   Zero for confusing UX — leaves if checkout exceeds 3 steps
+
+PSYCHOGRAPHIC PROFILE:
+  Values:       Faith, self-expression, practicality, belonging
+  Aspirations:  Campus confidence; being the girl others ask "where is that from?"
+  Frustrations: Heavy summer fabrics, slipping hijab, mismatched pieces, lack of modern modest options
+  Influences:   Pakistani lifestyle creators, Islamic fashion accounts, university peers, ZGStudio founder
+
+SECONDARY PERSONA — "Mariam"
+  Age:           24–30
+  Status:        Recent graduate or young professional
+  Budget:        PKR 20,000–40,000/month
+  Seeking:       Office-appropriate, event-ready modest wear that looks polished
+  Trust Drivers: Brand credibility, product consistency, fair exchange policy
+  Key Trait:     Less price-sensitive than Zara; responds to quality storytelling over discounts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. PROBLEM STATEMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROBLEM 1 — WEIGHT & COMFORT
+Standard Pakistani abayas use heavy nida, georgette, or embroidered fabrics.
+Wearing them across an 8–10 hour university day causes overheating, fatigue,
+and physical discomfort. Students avoid wearing abayas or wear them reluctantly.
+
+PROBLEM 2 — HIJAB SLIPPAGE
+Jersey and chiffon hijabs slip constantly. Students readjust every 15–20 minutes —
+an anxiety-inducing habit that breaks focus in lectures and erodes confidence in
+social situations.
+
+PROBLEM 3 — PIN PAIN
+Traditional pinning causes scalp pressure, headaches, and long-term fabric damage.
+No mainstream Pakistani modest brand has engineered a pin-free or pain-free solution
+specifically for student daily wear.
+
+PROBLEM 4 — COLOR MATCHING
+Modest wear is sold as disconnected pieces across different sellers. Coordinating
+a hijab, abaya, and accessories requires extensive research, multiple orders, and
+luck. Decision fatigue is a primary cause of cart abandonment.
+
+PROBLEM 5 — DIGITAL FRICTION
+Competitors operate purely through Instagram DMs — no checkout, no size guide,
+no tracking, no accountability. Low trust, high frustration, and abandoned purchases
+are endemic to the current market.
+
+PROBLEM 6 — LACK OF RELATABLE STYLING CONTENT
+Most modest fashion brands in Pakistan show products in sterile catalog photos.
+University girls want to see real pieces worn on real campus days — styled by
+someone who actually lives that life, not a professional model.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. SOLUTION & UNIQUE VALUE PROPOSITION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SOLUTION PILLARS:
+
+S1 — AirWear Abayas
+  Proprietary lightweight fabric blend (under 250g), moisture-wicking, breathable.
+  Tagline: "You'll forget you're wearing it."
+
+S2 — GripHijab Technology
+  Inner grip band integrated into hijab hem. No pins, no slipping, no readjusting.
+  Tested across 8-hour university days.
+
+S3 — SoftPin Accessories
+  Silicone-tipped magnetic pins for customers who prefer pinned hijab styling.
+  No skin piercing. No fabric damage.
+
+S4 — Curated Matching Sets
+  Pre-styled abaya + hijab + accessory combinations. Remove all guesswork.
+  Founder-approved. Photography-tested. Ready to wear.
+
+S5 — 3D Look Builder (Digital Product Feature)
+  Interactive mix & match tool: see combinations before buying.
+  Pakistan's first modest fashion brand with live 3D product preview.
+
+S6 — Trusted Digital Commerce
+  Full e-commerce: COD checkout, WhatsApp support, order tracking, size guide.
+  The complete antidote to DM-based ordering.
+
+S7 — Founder-Led Styling Content
+  "Styled by Me" page: the founder wears, contextualizes, and links every product.
+  "Shop My Look" connects real outfits to direct purchase.
+  Builds trust through authenticity, not advertising.
+
+UNIQUE VALUE PROPOSITION:
+"Pakistan's first founder-styled modest fashion brand for university life —
+lightweight, no-slip, perfectly matched, and styled by someone who actually wears it every day."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. FEATURE LIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CORE E-COMMERCE FEATURES:
+[F01]  Product catalog with filters (category, color, size, price range)
+[F02]  Product detail pages with 360° 3D viewer and 2D photo gallery
+[F03]  "Build Your Look" — interactive 3D mix & match style studio
+[F04]  Cart with quantity controls, bundle grouping, and discount codes
+[F05]  Cash on Delivery checkout — 3 steps, minimal friction
+[F06]  Order tracking page — order number → real-time status
+[F07]  User accounts — register, login, profile, order history, saved addresses
+[F08]  Wishlist — save and share product collections
+[F09]  Product reviews — rating, text, verified buyer badge, photo upload
+[F10]  Size guide — modal with body measurement chart
+[F11]  Smart recommendations — "Complete the Look" + "You May Also Like"
+[F12]  Search — autocomplete with instant results
+[F13]  Newsletter signup — 10% first order discount incentive
+[F14]  WhatsApp floating CTA — sticky, mobile and desktop
+[F15]  Promo and discount code system at checkout
+
+INFLUENCER / CONTENT FEATURES:
+[IF01]  "Styled by Me" page — dedicated founder styling hub (separate from shop)
+[IF02]  "Shop My Look" — outfit photos with linked products and direct add-to-cart
+[IF03]  "What I'm Wearing Today" — single featured look card on homepage (1 slot only)
+[IF04]  Outfit Stories — short written entries per look (occasion, styling notes, feeling)
+[IF05]  Look Archive — past outfits, filterable by occasion (Campus / Casual / Formal / Eid)
+[IF06]  "Founder's Picks" — curated product selection flagged with founder endorsement
+[IF07]  Instagram placeholder block — static "Follow us" CTA (no live feed in Phase 1)
+
+ADVANCED 3D FEATURES:
+[F16]  3D Hijab Viewer (React Three Fiber)
+        — Drag to rotate 360°, pinch/scroll to zoom
+        — Swatch click → real-time material color update
+        — Style toggle: loose drape / structured wrap / layered
+[F17]  3D Abaya Viewer
+        — Front / back / side angle shortcuts
+        — Fabric texture toggle: matte nida / shimmer / linen
+[F18]  Mix & Match 3D Builder (Build Your Look page)
+        — Modest mannequin — stylized silhouette, no face
+        — Independent layer system: abaya → hijab → accessory
+        — Per-layer color and texture adjustment
+        — "Save This Look" → all selected items added to cart
+[F19]  "Complete the Look" suggestion module — shown on every product detail page
+
+ADMIN PANEL FEATURES:
+[A01]  Product management — add / edit / toggle stock / set variants
+[A02]  Order management — view, update status, mark as delivered, notes
+[A03]  Outfit management — add/edit "Styled by Me" posts + link products
+[A04]  Customer list and WhatsApp broadcast export
+[A05]  Sales analytics — daily / weekly / monthly GMV, units, top products
+[A06]  Review moderation — approve, flag, or respond
+[A07]  Discount code generator and usage tracking
+[A08]  Newsletter subscriber management
+
+PRODUCT LINE AT LAUNCH:
+[P01]  AirWear Abayas — 6 colors: Ivory, Charcoal, Dusty Rose, Forest, Nude, Black
+[P02]  GripHijabs — 10 colors, 2 weights (everyday + formal)
+[P03]  SoftPin Accessory Sets — 3 styles
+[P04]  Matching 3-Piece Sets — abaya + hijab + accessory, founder-styled
+[P05]  Occasion Edits — curated collections (Campus / Formal / Eid)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. USER JOURNEYS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+JOURNEY A — PRODUCT-FIRST SHOPPER
+  1. Discovers ZGStudio via Instagram link or word of mouth
+  2. Lands on Homepage — brand identity communicates immediately
+  3. Navigates to Shop — filters to Abayas — opens product page
+  4. Rotates 3D viewer, swaps color to Dusty Rose, reads reviews, checks size guide
+  5. Sees "Complete the Look" module — adds matching hijab
+  6. Cart total: PKR 3,450 — free delivery triggered — proceeds to checkout
+  7. Completes 3-step COD checkout — receives WhatsApp confirmation
+  8. Product delivered Day 5 — review request sent Day 7
+  9. Returns for next seasonal drop — refers two university friends
+
+JOURNEY B — INSPIRATION-FIRST (Influencer content → purchase)
+  1. Sees "Styled by Me" page shared by a friend on WhatsApp
+  2. Browses outfit cards — finds a look she wants to recreate
+  3. Taps "Shop My Look" — 3 linked products shown
+  4. Views one product in 3D — adds two items to cart
+  5. Completes COD checkout in under 2 minutes
+  6. Recreates the look — photographs it — tags @ZGStudio.official
+
+JOURNEY C — COLD VISITOR (no prior brand awareness)
+  1. Lands via search or organic share — sees clean, premium homepage
+  2. Notices "What I'm Wearing Today" card — single look
+  3. Clicks — enters "Styled by Me" page
+  4. Reads an outfit story — feels connection with founder voice
+  5. Adds one product to wishlist — signs up for newsletter
+  6. Returns within 3 days — converts on first or second product
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. BUSINESS MODEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MODEL TYPE: D2C E-commerce with Influencer-Commerce Layer
+
+REVENUE STREAMS:
+[R1]  Individual product sales (primary — ~70% of revenue)
+[R2]  Matching bundle packages — abaya + hijab + accessory (drives AOV)
+[R3]  Seasonal collection drops — Eid, Back-to-University, Winter
+[R4]  "Founder's Picks" bundles (premium-priced curated sets)
+[R5]  Future: micro-influencer gifting partnerships (reach, not direct revenue)
+[R6]  Future: monthly accessory subscription box
+
+FULFILLMENT:
+  Stock model:  Made-to-stock (standard sizes S–XL)
+  Warehouse:    Founder-managed Phase 1 → 3PL partner at 500+ orders/month
+  Shipping:     Trax (primary), Leopards (backup)
+  COD:          Payment on delivery, nationwide
+  Returns:      Exchange within 7 days (wrong size or manufacturing defect only)
+
+COST STRUCTURE (monthly, Phase 1):
+  COGS:          ~40% of selling price
+  Shipping:      PKR 200–350 per order
+  Marketing:     15–20% of revenue
+  Tech/Hosting:  ~PKR 15,000/month
+  Operations:    ~PKR 8,000/month
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. PRICING STRATEGY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PHILOSOPHY: Premium perception. Student-accessible pricing. Never cheap-looking.
+
+PRICE TIERS:
+  GripHijabs:               PKR 550 – 900
+  SoftPin Accessories:      PKR 200 – 500
+  AirWear Abayas:           PKR 2,500 – 3,800
+  Formal Gowns:             PKR 3,500 – 5,500
+  Matching 3-Piece Bundles: PKR 3,200 – 4,500  (10–15% bundle saving)
+  Founder's Pick Sets:      PKR 4,000 – 6,000  (premium curation markup)
+
+PRICING TRIGGERS:
+  Free delivery threshold:  PKR 3,000 (pushes toward bundle purchase)
+  Student discount:         10% off with university email verification
+  First order discount:     10% off via newsletter signup
+  Referral credit:          PKR 200 store credit per converted referral
+  Review reward:            5% off next order on verified photo review upload
+
+COMPETITIVE POSITIONING:
+  Below:        Sapphire, Khaadi, Aab (mass premium tier)
+  Above:        Unbranded Instagram DM sellers
+  Sweet spot:   "Feels like a brand. Priced like a friend."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. MONETIZATION PLAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PHASE 1 (Months 1–6): Foundation
+  Launch: 3 abaya styles + 5 hijab colors + accessory starter set
+  "Styled by Me" page live from Day 1 with 6 curated founder outfits
+  Target GMV: PKR 500,000/month by Month 3
+  Target orders: 150/month
+  Primary channels: Instagram organic + WhatsApp broadcast + word-of-mouth
+
+PHASE 2 (Months 7–12): Scale
+  Launch: bundle system + student discount program
+  Begin: influencer gifting (5 campus micro-creators, 5K–50K followers)
+  Activate: Instagram feed integration (once 30+ quality posts published)
+  Target GMV: PKR 1,500,000/month
+  Target: 400 orders/month with 30% repeat customer rate
+
+PHASE 3 (Year 2): Expand
+  React Native mobile app
+  AI size recommendation (height + weight → size suggestion)
+  University ambassador program (20 campuses)
+  International shipping: UAE, UK diaspora
+  Target GMV: PKR 5,000,000/month
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. TECH STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FRONTEND:
+  React 18 (Vite build tool)
+  React Router v6 (SPA navigation)
+  Zustand (cart, wishlist, auth, look-builder state — lightweight and fast)
+  React Three Fiber + @react-three/drei (3D product viewers and builder)
+  Framer Motion (page transitions, scroll reveals, micro-interactions)
+  TailwindCSS (utility-first styling)
+  React Query (server state caching and background sync)
+  Axios (API communication)
+
+BACKEND:
+  Node.js + Express.js (REST API)
+  JWT authentication (15-min access token + 7-day refresh token)
+  Multer + Cloudinary (product image and customer review photo upload)
+  Nodemailer (email order confirmations)
+  Twilio WhatsApp Business API (order status push messages)
+
+DATABASE (MongoDB Atlas):
+  Collections:
+    users       — auth, profile, addresses, preferences
+    products    — SKUs, variants, stock levels, 3D model paths
+    orders      — line items, COD status, address, tracking ref
+    reviews     — rating, text, photos, verified buyer flag
+    wishlists   — user → product references
+    outfits     — "Styled by Me" entries: photos, story text, linked products
+    categories  — hierarchical product taxonomy
+    discounts   — promo codes, conditions, usage limits, expiry
+
+PAYMENTS & DELIVERY:
+  Phase 1:  Cash on Delivery (no payment gateway needed)
+  Phase 2:  JazzCash / EasyPaisa + Stripe (diaspora international orders)
+  Tracking: Trax API integration → status polling → WhatsApp push notification
+
+HOSTING & INFRASTRUCTURE:
+  Frontend:   Vercel (auto-deploy from GitHub main branch)
+  Backend:    Railway (Node.js, persistent, environment management)
+  Database:   MongoDB Atlas M0 (free) → M10 at 500+ orders/month
+  Images:     Cloudinary (CDN delivery + auto-optimization)
+  Domain:     zgstudio.pk (primary)
+
+ANALYTICS:
+  Google Analytics 4       — funnel tracking, conversion events
+  Meta Pixel               — Instagram / Facebook ads attribution
+  Hotjar                   — session recordings, heatmaps, UX optimization
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. 3D FEATURE STRATEGY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OBJECTIVE:
+  Make ZGStudio.official the only Pakistani modest fashion brand with true
+  interactive 3D product preview. Reduces purchase uncertainty → reduces
+  returns → increases conversion rate.
+
+IMPLEMENTATION STACK:
+  React Three Fiber (R3F)        — React-native Three.js wrapper
+  @react-three/drei               — OrbitControls, Environment, useGLTF, Suspense
+  Three.js MeshStandardMaterial  — fabric texture simulation (roughness + normal maps)
+  GLTF/GLB format                 — DRACO compressed, target < 2MB per model
+  Blender                         — model creation, UV unwrapping, texture baking
+
+PHASE 1 — Single Product Viewer:
+  Individual abaya or hijab GLTF model
+  OrbitControls: drag to rotate, pinch/scroll to zoom
+  Color swatches: click swatch → MeshStandardMaterial color update in real-time
+  Zoom limits enforced: min 1.5, max 4 (model stays legible at all zoom levels)
+  Fallback: 2D image gallery if WebGL not supported (Modernizr check)
+
+PHASE 2 — Fabric & Style Toggle:
+  Material texture swap: roughnessMap hot-swap (matte nida / shimmer / linen)
+  Style variant toggle: open-front / closed-front / belted abaya
+  Lighting preset toggle: Soft Day / Warm Evening / Studio White
+
+PHASE 3 — Mix & Match 3D Builder:
+  Full-body modest mannequin (stylized silhouette, no face — brand-appropriate)
+  Independent layer system: abaya → hijab → accessory (z-sorted correctly)
+  Per-layer color and texture controls
+  "Save This Look" → all selected items added to cart in one action
+
+PERFORMANCE RULES:
+  Lazy-load 3D canvas (only on Product Detail and Build Your Look pages)
+  All models DRACO-encoded in Blender before export
+  Mobile (< 768px): switch to LOD (low-polygon) model variant
+  React Suspense boundary with branded loading animation while model fetches
+  Progressive texture load: low-res placeholder → full-res on idle
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+13. CONTENT STRATEGY & SEPARATION RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CONTENT TYPES:
+  Type A — Product Content:     Catalog photos, 3D models, size guides, fabric details
+  Type B — Influencer Content:  Founder outfits, styling stories, "Shop My Look"
+  Type C — Brand Content:       About page, mission, values, brand story
+
+PAGE-LEVEL CONTENT RULES:
+  HOMEPAGE:         Type A (minimal products) + ONE Type B teaser only ("What I'm Wearing Today")
+  "STYLED BY ME":   Type B exclusively — all influencer content isolated here
+  SHOP PAGES:       Type A exclusively — pure e-commerce, no influencer content
+  PRODUCT PAGES:    Type A primary + optional one-slot Type B ("How the Founder Styles This")
+  ABOUT PAGE:       Type C exclusively — brand story and values
+
+HOMEPAGE HARD LIMITS:
+  Maximum sections:     6 (Hero, Problem Bar, Featured Products, WIWTD teaser, 3D Feature, Newsletter)
+  Must include:         Hero, Featured Products, "What I'm Wearing Today" teaser
+  Must NOT include:     Full Instagram feed, multiple influencer sections, blog content, testimonial overload
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+14. FUTURE SCALING PLAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+YEAR 1:
+  Full website live with 15 SKUs and "Styled by Me" hub active
+  5,000 Instagram followers
+  2,000-person WhatsApp broadcast list
+  PKR 1M/month GMV
+
+YEAR 2:
+  React Native mobile app
+  AI size recommendation engine (height + weight → size)
+  WebXR AR try-on (browser-native)
+  University ambassador program (20 campuses)
+  International shipping: UAE, UK
+
+YEAR 3:
+  ZGStudio marketplace (curate and sell other modest sellers' products)
+  ZG-branded fabric wholesale line
+  Physical flagship boutique: Lahore or Faisalabad
+
+TECHNOLOGY SCALING PATH:
+  Redis caching layer for product catalog
+  Cloudflare CDN for global image delivery
+  ElasticSearch for advanced product and outfit search
+  Microservices split: inventory / orders / users / content (separate services)
+
+================================================================
+END OF PRD.txt — Version 2.0
+================================================================
