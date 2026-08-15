@@ -16,17 +16,17 @@ export function Footer() {
             </div>
             <p className="text-zg-text-muted text-sm max-w-xs">
               Dressed with intention. Styled with love.
-              Pakistan's first founder-styled modest fashion brand.
+              Fashion, accessories, and digital products crafted for everyday style.
             </p>
           </div>
           
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Shop</h4>
             <ul className="space-y-2 text-sm text-zg-text-muted">
-              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Abayas</Link></li>
-              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Hijabs</Link></li>
-              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Accessories</Link></li>
-              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Bundles</Link></li>
+              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Fashion Apparel</Link></li>
+              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Jewelry</Link></li>
+              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Bags</Link></li>
+              <li><Link to="/shop" className="hover:text-zg-gold transition-colors">Digital Products</Link></li>
               <li><Link to="/shop" className="hover:text-zg-gold transition-colors">New Arrivals</Link></li>
             </ul>
           </div>

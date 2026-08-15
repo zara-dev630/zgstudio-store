@@ -1,33 +1,34 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import anime from 'animejs';
-import { fallbackImage, abayaUrls, hijabUrls, accessoryUrls } from '../data/products';
-
-const abayaThumbs = abayaUrls.slice(0, 5);
-const hijabThumbs = hijabUrls.slice(0, 4);
+import { fallbackImage, fashionUrls, accessoryUrls } from '../data/products';
+const abayaThumbs = fashionUrls.slice(0, 5);
+const hijabThumbs = accessoryUrls.slice(0, 4);
 const accessoryThumbs = accessoryUrls.slice(0, 3);
 
 const trendingUrls = [
-  abayaUrls[0],
-  hijabUrls[2],
-  abayaUrls[3]
+  fashionUrls[0],
+  accessoryUrls[2],
+  fashionUrls[3]
 ];
 
 const categoryData = {
-  Abaya: abayaThumbs.map((url, i) => ({ id: `a${i}`, name: `Premium Abaya ${i+1}`, price: 2850, category: 'abayas', img: url })),
-  Hijab: hijabThumbs.map((url, i) => ({ id: `h${i}`, name: `Styled Hijab ${i+1}`, price: 850, category: 'hijabs', img: url })),
-  Accessories: accessoryThumbs.map((url, i) => ({ id: `acc${i}`, name: `Accessory ${i+1}`, price: 450, category: 'accessories', img: url }))
+  Outfit: abayaThumbs.map((url, i) => ({ id: `a${i}`, name: `Signature Outfit ${i+1}`, price: 2850, category: 'outfit', img: url })),
+  Accessory: hijabThumbs.map((url, i) => ({ id: `h${i}`, name: `Styled Accessory ${i+1}`, price: 850, category: 'accessory', img: url })),
+  Extras: accessoryThumbs.map((url, i) => ({ id: `acc${i}`, name: `Finishing Touch ${i+1}`, price: 450, category: 'extras', img: url }))
 };
 
 export function BuildYourLook() {
-  const [activeTab, setActiveTab] = useState('Abaya');
+  const [activeTab, setActiveTab] = useState('Outfit');
+  const navigate = useNavigate();
   const [lighting, setLighting] = useState('day');
   const [cartCount, setCartCount] = useState(0);
-  const [lastSelectedImg, setLastSelectedImg] = useState(categoryData.Abaya[0].img);
+  const [lastSelectedImg, setLastSelectedImg] = useState(categoryData.Outfit[0].img);
 
   const [selectedItems, setSelectedItems] = useState([
-    { id: 'a0', name: 'Premium Abaya 1', price: 2850, category: 'abayas', img: categoryData.Abaya[0].img },
-    { id: 'h0', name: 'Styled Hijab 1', price: 850, category: 'hijabs', img: categoryData.Hijab[0].img }
+    { id: 'a0', name: 'Signature Outfit 1', price: 2850, category: 'outfit', img: categoryData.Outfit[0].img },
+    { id: 'h0', name: 'Styled Accessory 1', price: 850, category: 'accessory', img: categoryData.Accessory[0].img }
   ]);
 
   useEffect(() => {
@@ -67,10 +68,10 @@ export function BuildYourLook() {
         <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-center md:text-left">
             <span className="inline-block px-2 py-1 bg-zg-gold text-white text-[10px] uppercase font-bold tracking-wider rounded mb-4">
-              ZG Style Studio · Pakistan's First
+              ZG Style Studio
             </span>
             <h1 className="text-4xl md:text-5xl font-hero mb-2">Build Your Look</h1>
-            <p className="text-zg-text-muted">Mix and match abayas, hijabs, and accessories. See your complete look live.</p>
+            <p className="text-zg-text-muted">Mix and match outfits, accessories, and finishing touches. See your complete look live.</p>
           </div>
           {cartCount > 0 && (
             <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full">
@@ -86,7 +87,7 @@ export function BuildYourLook() {
         {/* LEFT PANEL - SELECTION */}
         <div className="panel w-full md:w-[320px] flex-shrink-0 bg-white rounded-xl shadow-sm p-4 md:p-5 overflow-y-auto h-auto md:h-[600px]">
           <div className="flex space-x-4 border-b border-zg-border mb-6 overflow-x-auto no-scrollbar scroll-touch">
-            {['Abaya', 'Hijab', 'Accessories'].map(tab => (
+            {['Outfit', 'Accessory', 'Extras'].map(tab => (
               <button 
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -149,12 +150,28 @@ export function BuildYourLook() {
           <div className="relative w-full h-full flex items-center justify-center p-4 md:p-8">
             <div className="relative w-full max-w-[280px] md:max-w-sm aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl bg-white/5 backdrop-blur-sm border border-white/10">
               {lastSelectedImg && (
-                <img 
-                  src={lastSelectedImg} 
-                  alt="Selected Item Preview" 
-                  className="absolute inset-0 w-full h-full object-cover object-[top_center] animate-fade-in"
-                  onError={(e) => { e.target.onerror = null; e.target.src = fallbackImage; }}
-                />
+                <>
+                  <img 
+                    src={lastSelectedImg} 
+                    alt="Selected Item Preview" 
+                    className="absolute inset-0 w-full h-full object-cover object-[top_center] animate-fade-in transition-all duration-700"
+                    style={{
+                      filter: lighting === 'day' 
+                        ? 'brightness(1.05) saturate(1.05)' 
+                        : 'brightness(0.7) saturate(1.15) sepia(0.2) hue-rotate(-10deg)'
+                    }}
+                    onError={(e) => { e.target.onerror = null; e.target.src = fallbackImage; }}
+                  />
+                  <div 
+                    className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+                    style={{
+                      background: lighting === 'evening' 
+                        ? 'linear-gradient(to top, rgba(20,10,40,0.45), rgba(80,40,20,0.15))' 
+                        : 'transparent',
+                      opacity: lighting === 'evening' ? 1 : 0
+                    }}
+                  />
+                </>
               )}
               
               {!lastSelectedImg && (
@@ -236,11 +253,11 @@ export function BuildYourLook() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-hero text-zg-dark mb-4">Looks we love</h2>
-            <p className="text-zg-text-secondary max-w-xl mx-auto">Hand-picked combinations from our style community in Lahore.</p>
+            <p className="text-zg-text-secondary max-w-xl mx-auto">Hand-picked combinations from our style community.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[0, 1, 2].map(i => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm text-center trending-card group">
+              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm text-center trending-card group cursor-pointer" onClick={() => navigate('/shop')}>
                 <div className="trending-card-img-container rounded-xl mb-6 overflow-hidden bg-zg-bg relative">
                   <img 
                     src={trendingUrls[i]} 
@@ -254,7 +271,7 @@ export function BuildYourLook() {
                 </div>
                 <h3 className="text-2xl mb-1 text-zg-dark">Campus Minimalist {i+1}</h3>
                 <p className="text-[10px] tracking-widest text-zg-gold font-bold uppercase mb-4">3 Items · PKR 3,500</p>
-                <button className="text-[10px] font-bold tracking-widest uppercase text-zg-text-muted hover:text-zg-gold transition-colors min-h-[44px] w-full">Recreate This Look</button>
+                <button onClick={(e) => { e.stopPropagation(); navigate('/shop'); }} className="text-[10px] font-bold tracking-widest uppercase text-zg-text-muted hover:text-zg-gold transition-colors min-h-[44px] w-full">Recreate This Look</button>
               </div>
             ))}
           </div>

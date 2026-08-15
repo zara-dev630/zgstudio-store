@@ -2,12 +2,12 @@ import React, { useEffect } from 'react';
 import anime from 'animejs';
 import { Button } from '../components/ui/Button';
 import { Leaf, DollarSign, MapPin, Package, RefreshCw, MessageCircle } from 'lucide-react';
-import { fallbackImage, abayaUrls } from '../data/products';
+import { fallbackImage, fashionUrls } from '../data/products';
 
 export function About() {
   const onError = (e) => {
     e.target.onerror = null;
-    e.target.src = abayaUrls[0]; // Good alternative for founder
+    e.target.src = fashionUrls[0]; // Good alternative for founder
   };
 
   useEffect(() => {
@@ -31,14 +31,14 @@ export function About() {
               Our Story
             </span>
             <h1 className="text-5xl md:text-6xl font-hero text-zg-dark mb-8 leading-tight stagger-item">
-              Modest fashion that actually works.
+              Style and creativity, designed to work.
             </h1>
             <div className="text-zg-text-secondary space-y-6 text-lg font-light leading-relaxed stagger-item font-body">
               <p>
-                It started on campus. Between running to lectures in the Lahore heat and constantly readjusting a slipping hijab, the frustration was real. Traditional abayas were heavy, and nothing seemed designed for the actual life of a student.
+                It started with a simple idea: beautiful products shouldn't come with compromise. Whether it's fashion that fits your real life, jewelry that lasts, or digital tools that spark creativity — we wanted to build something better.
               </p>
               <p>
-                ZGStudio was built to change that. We engineer our pieces specifically to remove the friction of modest dressing. Lightweight fabrics, built-in grips, and curated sets so you can focus on your day, not your outfit.
+                ZGStudio is where quality meets everyday style. We curate and create pieces across fashion, accessories, jewelry, bags, and digital products — so you can express yourself without settling.
               </p>
               <div className="pt-4 mt-6 border-t border-zg-border text-sm">
                 <p className="mb-1 text-zg-dark font-bold uppercase tracking-wider">Contact the Founder:</p>
@@ -67,10 +67,10 @@ export function About() {
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {[
-              { num: "01", title: "Comfort", desc: "Because faith shouldn't feel heavy. We use ultra-light Korean Nida fabrics." },
-              { num: "02", title: "Quality", desc: "Fabrics that outlast trends and stitching that survives the daily commute." },
-              { num: "03", title: "Community", desc: "Built by girls, for girls. Every design starts with a student request." },
-              { num: "04", title: "Honesty", desc: "Real prices for real budgets. No hidden markups, just quality." }
+              { num: "01", title: "Quality", desc: "Premium materials and craftsmanship that outlast trends and stand up to everyday life." },
+              { num: "02", title: "Creativity", desc: "From styled fashion to digital presets, every product is designed to inspire." },
+              { num: "03", title: "Community", desc: "Built with our audience. Every product starts with real feedback and real needs." },
+              { num: "04", title: "Honesty", desc: "Fair prices, no hidden markups. Just real quality for real people." }
             ].map((value, i) => (
               <div key={i} className="stagger-item group flex flex-col md:flex-row items-start md:items-center gap-8 p-10 rounded-2xl shadow-sm border border-zg-border/30 transition-all duration-500 hover:shadow-xl hover:bg-white" style={{ backgroundColor: '#FAF7F2' }}>
                 <span className="text-7xl md:text-8xl font-hero text-zg-gold/10 group-hover:text-zg-gold transition-colors duration-700">
@@ -94,9 +94,9 @@ export function About() {
           <div className="space-y-16 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-zg-gold/30">
             {[
               { year: "2023", title: "Started as a small Instagram project in Lahore. First 100 followers." },
-              { year: "2024", title: "First production run — 50 abayas sold out in just 72 hours." },
-              { year: "2025", title: "GripHijab prototype developed after testing with 20 college students." },
-              { year: "2026", title: "Official website launch featuring the 3D Studio experience." }
+              { year: "2024", title: "First product launch — sold out in just 72 hours." },
+              { year: "2025", title: "Expanded into jewelry, bags, and digital products based on community demand." },
+              { year: "2026", title: "Official website launch featuring the full catalog and 3D Studio experience." }
             ].map((item, i) => (
               <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-zg-gold shadow-lg shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 border-4 border-white transition-transform duration-500 group-hover:scale-125">
@@ -116,9 +116,9 @@ export function About() {
         <div className="container mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 text-center">
             {[
-              { icon: <Leaf className="w-8 h-8" />, label: "Breathable fabrics" },
-              { icon: <DollarSign className="w-8 h-8" />, label: "Student-friendly prices" },
-              { icon: <MapPin className="w-8 h-8" />, label: "Designed for Pakistan" },
+              { icon: <Leaf className="w-8 h-8" />, label: "Premium materials" },
+              { icon: <DollarSign className="w-8 h-8" />, label: "Fair prices" },
+              { icon: <MapPin className="w-8 h-8" />, label: "Ships across Pakistan" },
               { icon: <Package className="w-8 h-8" />, label: "COD nationwide" },
               { icon: <RefreshCw className="w-8 h-8" />, label: "Easy exchanges" },
               { icon: <MessageCircle className="w-8 h-8" />, label: "WhatsApp support" },
@@ -139,7 +139,7 @@ export function About() {
         <div className="absolute text-[300px] text-zg-gold/10 font-hero leading-none -top-10 left-10 select-none">"</div>
         <div className="container mx-auto max-w-4xl text-center relative z-10">
           <p className="text-3xl md:text-5xl font-hero italic text-zg-dark leading-relaxed mb-12">
-            "I built ZGStudio because I was tired of adjusting my hijab every 10 minutes between lectures. I wanted something better. So I made it."
+            "I built ZGStudio because I wanted a brand that felt real — premium quality, honest prices, and products I'd actually use every day. That's the standard we hold ourselves to."
           </p>
           <div className="w-20 h-1 bg-zg-gold mx-auto mb-8"></div>
           <p className="text-zg-text-main uppercase tracking-[0.3em] text-xs font-black">

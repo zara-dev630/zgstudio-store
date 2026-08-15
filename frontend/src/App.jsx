@@ -1,6 +1,9 @@
 import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
@@ -9,6 +12,17 @@ import { StyledByMe } from './pages/StyledByMe';
 import { BuildYourLook } from './pages/BuildYourLook';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
+import { Login } from './pages/Login';
+import { Register } from './pages/Register';
+import { ProductDetail } from './pages/ProductDetail';
+import { AIAssistant } from './components/AIAssistant';
+import { Cart } from './pages/Cart';
+import { Checkout } from './pages/Checkout';
+import { Dashboard } from './pages/Dashboard';
+import { Wishlist } from './pages/Wishlist';
+
+// Placeholders for pages not yet built
+const OrderTracking = () => <div className="pt-32 pb-20 text-center text-zg-text-main">Order Tracking Page (Coming Soon)</div>;
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -35,6 +49,7 @@ function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-zg-bg text-zg-text-main font-body relative">
+      <ToastContainer position="bottom-right" theme="dark" />
       <Header />
       <main className="flex-grow">
         <AnimatePresence mode="wait">
@@ -45,13 +60,23 @@ function App() {
             <Route path="/build-your-look" element={<PageWrapper><BuildYourLook /></PageWrapper>} />
             <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
             <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+            
+            <Route path="/login" element={<PageWrapper><Login /></PageWrapper>} />
+            <Route path="/register" element={<PageWrapper><Register /></PageWrapper>} />
+            <Route path="/product/:id" element={<PageWrapper><ProductDetail /></PageWrapper>} />
+            <Route path="/cart" element={<PageWrapper><Cart /></PageWrapper>} />
+            <Route path="/checkout" element={<PageWrapper><Checkout /></PageWrapper>} />
+            <Route path="/dashboard" element={<PageWrapper><Dashboard /></PageWrapper>} />
+            <Route path="/track-order" element={<PageWrapper><OrderTracking /></PageWrapper>} />
+<Route path="/wishlist" element={<PageWrapper><Wishlist /></PageWrapper>} />
           </Routes>
         </AnimatePresence>
       </main>
       <Footer />
-      
+      <AIAssistant />
+
       {/* Floating WhatsApp Button */}
-      <a 
+      <a
         href="https://wa.me/923074872718" 
         target="_blank" 
         rel="noreferrer"
@@ -64,3 +89,4 @@ function App() {
 }
 
 export default App;
+

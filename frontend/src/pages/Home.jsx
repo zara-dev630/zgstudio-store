@@ -4,7 +4,7 @@ import { Button } from '../components/ui/Button';
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { fallbackImage, abayaUrls, founderPhotoUrl } from '../data/products';
+import { fallbackImage, fashionUrls, founderPhotoUrl } from '../data/products';
 
 function RotatingShape() {
   const meshRef = useRef();
@@ -37,7 +37,7 @@ export function Home() {
         <div className="w-full md:w-[60%] h-[50vh] md:h-screen bg-zg-nude overflow-hidden relative">
           <img 
             src="/images/founder.jpg" 
-            alt="Modest fashion everyday wear"
+            alt="ZGStudio premium fashion and lifestyle"
             className="absolute inset-0 w-full h-full transition-transform duration-[2s] hover:scale-105"
             style={{ objectFit: 'cover', objectPosition: 'top center' }}
             onError={onError}
@@ -63,7 +63,7 @@ export function Home() {
               <span className="block text-zg-gold mt-2">Styled with love.</span>
             </motion.h1>
             <p className="text-base md:text-lg text-zg-text-secondary font-light mb-10 max-w-[380px] mx-auto md:mx-0 leading-relaxed">
-              Lightweight abayas and no-slip hijabs for university life in Pakistan.
+              Premium fashion, accessories, jewelry, bags & digital products — crafted for everyday style and creativity.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Link to="/shop">
@@ -81,16 +81,16 @@ export function Home() {
       <section className="bg-zg-dark py-20 px-4 md:px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl text-white mb-3 font-light">We solved what bothered you most.</h2>
-            <p className="text-xl font-accent italic text-zg-gold-light">Real problems. Real solutions.</p>
+            <h2 className="text-3xl md:text-4xl text-white mb-3 font-light">We designed what you've been looking for.</h2>
+            <p className="text-xl font-accent italic text-zg-gold-light">Quality products. Thoughtful design.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { wrong: "Heavy gowns that drain you", right: "AirWear: under 250g" },
-              { wrong: "Hijab that never stays", right: "GripHijab: inner grip band" },
-              { wrong: "Pins that hurt", right: "SoftPin: silicone-tipped" },
-              { wrong: "Nothing ever matches", right: "Ready-to-wear curated sets" },
+              { wrong: "Generic fast-fashion pieces", right: "Premium curated collections" },
+              { wrong: "Accessories that break in a week", right: "Durable, elegant craftsmanship" },
+              { wrong: "Overpriced designer labels", right: "Honest prices, real quality" },
+              { wrong: "Nothing ever matches", right: "Complete styled bundles" },
             ].map((item, i) => (
               <div key={i} className="group flex flex-col items-start p-8 bg-white/5 rounded-sm hover:bg-white/10 transition-all duration-300 border border-transparent hover:border-zg-gold/50 cursor-default w-full">
                 <div className="w-10 h-10 rounded-full bg-zg-gold/20 flex items-center justify-center mb-6">
@@ -110,7 +110,7 @@ export function Home() {
           <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6">
             <div className="text-center md:text-left">
               <h2 className="text-4xl text-zg-dark mb-2">This Week's Favourites</h2>
-              <p className="text-lg font-accent italic text-zg-text-secondary">Pieces our girls are adding to cart right now.</p>
+              <p className="text-lg font-accent italic text-zg-text-secondary">Top picks our community is adding to cart right now.</p>
             </div>
             <Link to="/shop" className="text-zg-text-main hover:text-zg-gold transition-colors font-medium text-sm">
               View All →
@@ -122,15 +122,15 @@ export function Home() {
               <div key={item} className="product-card group cursor-pointer w-full">
                 <div className="product-card-img-container bg-zg-nude rounded-lg overflow-hidden mb-4 md:mb-6">
                   <img 
-                    src={abayaUrls[item]} 
-                    alt="Featured Abaya" 
+                    src={fashionUrls[item]} 
+                    alt="Featured Product" 
                     onError={onError}
                   />
                   <div className="absolute inset-0 bg-zg-dark/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Button variant="secondary" className="scale-90 btn-transition hidden md:flex">Quick View</Button>
                   </div>
                 </div>
-                <h3 className="text-lg md:text-2xl text-zg-text-main mb-1 truncate">AirWear Abaya {item+1}</h3>
+                <h3 className="text-lg md:text-2xl text-zg-text-main mb-1 truncate">ZGStudio Pick {item+1}</h3>
                 <p className="text-zg-gold font-bold mb-4">PKR 2,850</p>
                 <div className="flex gap-2">
                   <div className="w-4 h-4 rounded-full border border-zg-border bg-[#D4C3B3] cursor-pointer hover:scale-110 transition-transform"></div>
@@ -151,10 +151,10 @@ export function Home() {
                 Styled By Me
               </span>
               <h2 className="text-4xl md:text-5xl text-zg-dark mb-6 leading-tight font-hero">
-                What I'm Wearing Today
+                What I'm Styling Today
               </h2>
               <p className="text-lg text-zg-text-main font-light leading-relaxed mb-6">
-                "This Dusty Rose AirWear abaya has been in my weekly rotation since it arrived. I wore it through three lectures and didn't think about it once. That's how it should feel."
+                "This piece has been in my weekly rotation since it arrived. I styled it three different ways and it just works every time. That's how it should feel."
               </p>
               <p className="font-accent italic text-zg-text-secondary mb-10">
                 — Founder, ZGStudio.official
@@ -167,7 +167,7 @@ export function Home() {
               <div className="outfit-card-img-container bg-zg-nude/40 rounded-xl overflow-hidden relative shadow-2xl">
                 <img 
                   src={founderPhotoUrl} 
-                  alt="Founder wearing Dusty Rose AirWear Abaya" 
+                  alt="Founder styled by ZGStudio" 
                   onError={onError}
                 />
               </div>
@@ -198,7 +198,7 @@ export function Home() {
                 See it before you buy it.
               </h2>
               <p className="text-lg text-zg-text-main font-light leading-relaxed mb-10">
-                Rotate, recolor, and build your complete look in our 3D style studio. Pakistan's first — and it works on your phone.
+                Rotate, recolor, and build your complete look in our 3D style studio. A first-of-its-kind experience — and it works on your phone.
               </p>
               <Link to="/build-your-look">
                 <Button className="btn-transition min-h-[48px]">Try the Style Studio</Button>
