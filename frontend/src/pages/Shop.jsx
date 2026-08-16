@@ -7,21 +7,20 @@ import { toast } from 'react-toastify';
 import { fashionUrls, fallbackImage } from '../data/products';
 import api from '../lib/api';
 
-const heartAnimStyle = `
-  @keyframes heartBurstAnim {
-    0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
-    40% { transform: scale(1.15) rotate(5deg); opacity: 1; }
-    70% { transform: scale(1) rotate(-3deg); opacity: 1; }
-    100% { transform: scale(1.4) rotate(0deg); opacity: 0; }
+const wishAnimStyle = `
+  @keyframes wishPulseAnim {
+    0% { transform: scale(0.4); opacity: 0; }
+    45% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0; }
   }
-  .heart-burst-icon {
-    animation: heartBurstAnim 1s ease-out forwards;
+  .wish-anim-icon {
+    animation: wishPulseAnim 0.8s ease-out forwards;
   }
 `;
 
 export function Shop() {
   const gridRef = useRef(null);
-  const [heartBurst, setHeartBurst] = useState(false);
+  const [wishAnimId, setWishAnimId] = useState(null);
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
@@ -94,8 +93,9 @@ export function Shop() {
     e.stopPropagation();
     try {
       await api.post(`/wishlist/add/${product._id || product.id}`);
-      setHeartBurst(true);
-      setTimeout(() => setHeartBurst(false), 1000);
+      const id = product._id || product.id;
+      setWishAnimId(id);
+      setTimeout(() => setWishAnimId((cur) => (cur === id ? null : cur)), 850);
       toast.success('Added to your wishlist!');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to add. Are you logged in?');
@@ -104,13 +104,7 @@ export function Shop() {
 
   return (
     <div className="pt-[72px] min-h-screen bg-zg-bg">
-      <style dangerouslySetInnerHTML={{ __html: heartAnimStyle }} />
-
-      {heartBurst && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
-          <Heart className="heart-burst-icon w-64 h-64 md:w-96 md:h-96 text-zg-gold fill-current drop-shadow-2xl" />
-        </div>
-      )}
+      <style dangerouslySetInnerHTML={{ __html: wishAnimStyle }} />
 
       {/* SECTION 1 - PAGE HEADER */}
       <section className="h-[220px] w-full bg-gradient-to-r from-zg-accent to-zg-bg flex flex-col items-center justify-center relative overflow-hidden">
@@ -167,6 +161,7 @@ export function Shop() {
                   <img 
                     src={product.images?.[0] || product.image || fallbackImage} 
                     alt={product.name} 
+                    loading="lazy"
                     className="card-img-cover transition-transform duration-700 group-hover:scale-110" 
                     onError={onError}
                   />
@@ -176,6 +171,11 @@ export function Shop() {
                   >
                     <Heart className="w-5 h-5" />
                   </button>
+                  {(product._id || product.id) === wishAnimId && (
+                    <div className="absolute top-3 right-3 pointer-events-none">
+                      <Heart className="wish-anim-icon w-8 h-8 text-red-500 fill-current" />
+                    </div>
+                  )}
                   {product.badge && (
                     <span className={`absolute top-4 left-4 text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded shadow-sm ${
                       product.badge === 'NEW' ? 'bg-zg-gold text-white' : 'bg-zg-accent text-zg-dark'

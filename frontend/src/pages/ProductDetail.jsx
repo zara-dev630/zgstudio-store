@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, ShoppingBag, ChevronRight, Star, Send, User } from 'lucide-react';
 import api from '../lib/api';
@@ -9,6 +9,7 @@ import { fallbackImage } from '../data/products';
 import { useCart } from '../context/CartContext';
 export const ProductDetail = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -80,7 +81,21 @@ export const ProductDetail = () => {
       setComment('');
       toast.success('Review submitted!');
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Failed to submit review. Are you logged in?');
+      if (error.response?.status === 401) {
+        toast.error(
+          <div className="flex items-center gap-3">
+            <span>Please log in to leave a review.</span>
+            <button
+              onClick={() => navigate('/login')}
+              className="font-semibold underline underline-offset-2 hover:text-zg-gold transition-colors"
+            >
+              Log in
+            </button>
+          </div>
+        );
+        return;
+      }
+      toast.error(error.response?.data?.message || 'Failed to submit review. Please try again.');
     }
   };
 

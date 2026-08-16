@@ -60,6 +60,21 @@ const getProductReviews = async (req, res) => {
   }
 };
 
+// @desc    Get all reviews (admin)
+// @route   GET /api/reviews/all
+// @access  Private/Admin
+const getAllReviews = async (req, res) => {
+  try {
+    const reviews = await Review.find({})
+      .populate('user', 'name email')
+      .populate('product', 'name')
+      .sort({ createdAt: -1 });
+    res.json(reviews);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 // @desc    Update a review
 // @route   PUT /api/reviews/:id
 // @access  Private
@@ -129,6 +144,7 @@ const deleteReview = async (req, res) => {
 module.exports = {
   addReview,
   getProductReviews,
+  getAllReviews,
   updateReview,
   deleteReview
 };

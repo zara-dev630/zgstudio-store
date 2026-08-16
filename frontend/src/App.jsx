@@ -20,6 +20,7 @@ import { Cart } from './pages/Cart';
 import { Checkout } from './pages/Checkout';
 import { Dashboard } from './pages/Dashboard';
 import { Wishlist } from './pages/Wishlist';
+import { Admin } from './pages/Admin';
 
 // Placeholders for pages not yet built
 const OrderTracking = () => <div className="pt-32 pb-20 text-center text-zg-text-main">Order Tracking Page (Coming Soon)</div>;
@@ -68,7 +69,8 @@ function App() {
             <Route path="/checkout" element={<PageWrapper><Checkout /></PageWrapper>} />
             <Route path="/dashboard" element={<PageWrapper><Dashboard /></PageWrapper>} />
             <Route path="/track-order" element={<PageWrapper><OrderTracking /></PageWrapper>} />
-<Route path="/wishlist" element={<PageWrapper><Wishlist /></PageWrapper>} />
+            <Route path="/wishlist" element={<PageWrapper><Wishlist /></PageWrapper>} />
+            <Route path="/admin" element={<PageWrapper><Admin /></PageWrapper>} />
           </Routes>
         </AnimatePresence>
       </main>

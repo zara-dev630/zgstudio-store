@@ -1,51 +1,51 @@
 export const fallbackImage = "https://images.pexels.com/photos/29188569/pexels-photo-29188569.jpeg?auto=compress&w=400";
 
 export const fashionUrls = [
-  "https://images.pexels.com/photos/29188569/pexels-photo-29188569.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/34821054/pexels-photo-34821054.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/35324622/pexels-photo-35324622.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/7249739/pexels-photo-7249739.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/35790413/pexels-photo-35790413.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/29188569/pexels-photo-29188569.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/34821054/pexels-photo-34821054.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/35324622/pexels-photo-35324622.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/7249739/pexels-photo-7249739.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/35790413/pexels-photo-35790413.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const accessoryUrls = [
-  "https://images.pexels.com/photos/10288389/pexels-photo-10288389.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/29429395/pexels-photo-29429395.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/10288387/pexels-photo-10288387.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/10288389/pexels-photo-10288389.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/10288389/pexels-photo-10288389.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/29429395/pexels-photo-29429395.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/10288387/pexels-photo-10288387.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/10288389/pexels-photo-10288389.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const jewelryUrls = [
-  "https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/1453008/pexels-photo-1453008.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/177332/pexels-photo-177332.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/1453008/pexels-photo-1453008.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const bagUrls = [
-  "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/2005116/pexels-photo-2005116.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/934673/pexels-photo-934673.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/2005116/pexels-photo-2005116.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/934673/pexels-photo-934673.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const digitalProductUrls = [
-  "https://images.pexels.com/photos/11035471/pexels-photo-11035471.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/3826678/pexels-photo-3826678.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/11035471/pexels-photo-11035471.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/3826678/pexels-photo-3826678.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const bundleUrls = [
-  "https://images.pexels.com/photos/29188569/pexels-photo-29188569.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/6368501/pexels-photo-6368501.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/29188569/pexels-photo-29188569.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/6368501/pexels-photo-6368501.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const outfitUrls = [
   "/images/founder.jpg",
-  "https://images.pexels.com/photos/9266744/pexels-photo-9266744.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/11775891/pexels-photo-11775891.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/11775887/pexels-photo-11775887.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/30077117/pexels-photo-30077117.jpeg?auto=compress&w=600",
-  "https://images.pexels.com/photos/30077119/pexels-photo-30077119.jpeg?auto=compress&w=600"
+  "https://images.pexels.com/photos/9266744/pexels-photo-9266744.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/11775891/pexels-photo-11775891.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/11775887/pexels-photo-11775887.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/30077117/pexels-photo-30077117.jpeg?auto=compress&w=400&q=60",
+  "https://images.pexels.com/photos/30077119/pexels-photo-30077119.jpeg?auto=compress&w=400&q=60"
 ];
 
 export const heroImageUrl = "/images/founder.jpg";
