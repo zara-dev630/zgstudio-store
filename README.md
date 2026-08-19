@@ -37,14 +37,9 @@ A production-deployed online store for fashion apparel, accessories, jewelry, ba
 
 ## Screenshots
 
-> _Add screenshots here showing: homepage, shop page, product detail, cart/checkout, admin dashboard, and AI chat in action._
-
-```
-![Homepage](screenshots/homepage.png)
-![Shop](screenshots/shop.png)
-![Product Detail](screenshots/product-detail.png)
-![Admin Dashboard](screenshots/admin.png)
-```
+| Home | Shop | Product Detail | Admin Dashboard |
+|------|------|----------------|-----------------|
+| ![Homepage](screenshots/home.png) | ![Shop](screenshots/shop.png) | ![Product Detail](screenshots/product-detail.png) | ![Admin Dashboard](screenshots/admin.png) |
 
 ---
 
